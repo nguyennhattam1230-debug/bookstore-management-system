@@ -1,0 +1,35 @@
+﻿@model IEnumerable<BanSach.Models.V_DOANH_THU_THE_LOAI>
+@{ ViewBag.Title = "Thống Kê Thể Loại"; Layout = "~/Views/Shared/_Layout_Admin.cshtml"; }
+
+<h2 class="text-center text-info" style="margin-top:20px;">📚 THỐNG KÊ KHO THEO THỂ LOẠI</h2>
+<hr />
+<table class="table table-striped">
+    <thead class="bg-info text-white">
+        <tr>
+            <th>Tên Thể Loại</th>
+            <th>Số Đầu Sách</th>
+            <th>Tổng Tồn Kho</th>
+            <th>Trạng Thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TENLOAI</td>
+                <td class="text-center">@item.SODAUSACH</td>
+                <td class="text-center">@item.TONGTONKHO</td>
+                <td>
+                    @if (item.TONGTONKHO < 10)
+                    {
+                        <span class="badge badge-danger">Sắp hết</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-success">Còn nhiều</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

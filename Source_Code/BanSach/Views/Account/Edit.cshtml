@@ -1,0 +1,62 @@
+﻿@model BanSach.Models.EditAccountModel
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout_Account_Actions.cshtml";
+}
+
+<div class="main">
+    <h2>Cập nhật thông tin</h2>
+    <form action="/Account/Edit" method="post">
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="input">
+            <label>Tài khoản</label>
+            <input class="form-control" id="Username" name="username" value="@Model.username" readonly />
+
+            <label>Họ tên đệm</label>
+            <input type="text" name="Ho_tendem" placeholder="Chưa cập nhật" class="form-control" value="@Model.Ho_tendem" />
+
+            <label>Tên</label>
+            <input type="text" name="Ten" placeholder="Chưa cập nhật" class="form-control" value="@Model.Ten" />
+
+            <label>Số điện thoại</label>
+            <input type="tel" name="SDT" placeholder="Chưa cập nhật" class="form-control" value="@Model.SDT" />
+
+            <label>Email</label>
+            <input type="email" name="Email" placeholder="Chưa cập nhật" class="form-control" value="@Model.Email" />
+
+            <label>Địa chỉ</label>
+            <input type="text" name="DiaChi" placeholder="Chưa cập nhật" class="form-control" value="@Model.DiaChi" />
+
+            <label>Giới tính</label>
+            <select name="GioiTinh" class="form-control">
+                <option value="">-- Chọn giới tính --</option>
+                <option value="M" @(Model.GioiTinh == "M" ? "selected" : "")>Nam</option>
+                <option value="F" @(Model.GioiTinh == "F" ? "selected" : "")>Nữ</option>
+                <option value="O" @(Model.GioiTinh == "O" ? "selected" : "")>Khác</option>
+            </select>
+
+            <label>Ngày sinh</label>
+            <input type="date" name="SinhNhat" class="form-control"
+                   value="@(Model.SinhNhat.HasValue ? Model.SinhNhat.Value.ToString("yyyy-MM-dd") : "")"
+                   min="1940-01-01">
+
+            <div class="form-btn">
+                <input type="button" value="Back" id="back" class="btn btn-primary" onclick="location.href = '@Url.Action("_Profile", "Account", new { username = Model.username})'" />
+                <input type="submit" value="Change" id="submit" class="btn btn-success" />
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    #Username {
+        color: blue;
+        text-align: center;
+        font-weight: bold;
+        border: none;
+        background-color: transparent;
+        /* pointer-events: none; removed as readonly handles it better */
+    }
+</style>

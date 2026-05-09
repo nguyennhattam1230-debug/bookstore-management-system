@@ -1,0 +1,169 @@
+﻿@model IEnumerable<BanSach.Models.HoaDon>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<style>
+    /* CSS làm đẹp bảng */
+    .header-info h1 {
+        text-align: center;
+        color: #d9534f;
+        font-weight: bold;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .table th {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .table td {
+        vertical-align: middle !important;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        min-width: 100px;
+    }
+
+    .btn-action {
+        margin: 2px;
+        width: 70px;
+    }
+</style>
+
+<div class="header-info">
+    <h1>QUẢN LÝ ĐƠN HÀNG</h1>
+</div>
+
+<div class="container-fluid table-container">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th style="width: 12%">Mã Đơn</th>
+                <th style="width: 15%">Họ tên khách</th>
+                <th style="width: 21%">Địa chỉ nhận</th>
+                <th style="width: 12%">Điện thoại</th>
+                <th style="width: 15%">Tổng tiền</th>
+                <th style="width: 15%">Trạng thái</th>
+                <th style="width: 10%">Tác vụ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    // --- ĐỊNH DẠNG MÃ ĐƠN HÀNG CHUYÊN NGHIỆP ---
+                    string ngayDat = item.NgayLapHD.HasValue ? item.NgayLapHD.Value.ToString("yyMMdd") : "000000";
+                    string maKieuMoi = "HD" + ngayDat + "-" + item.MaHD.ToString("0000");
+
+                    <tr>
+                        <td style="font-weight: bold; color: #d9534f;">@maKieuMoi</td>
+
+                        <td style="text-align: left; font-weight: 600; color: #333;">
+                            @if (!string.IsNullOrEmpty(item.TenKhach))
+                            {
+                                @item.TenKhach
+                            }
+                            else
+                            {
+                                // Code chữa cháy: Truy vấn trực tiếp để lấy tên
+                                BanSach.Models.NhaSachEntities db_temp = new BanSach.Models.NhaSachEntities();
+                                var kh = db_temp.KhachHangs.Find(item.MaKH);
+                                if (kh != null)
+                                {
+                                    @(kh.HoKH + " " + kh.TenKH)
+                                }
+                                else
+                                {
+                                    <span style="color: #999;">Khách vãng lai (ID: @item.MaKH)</span>
+                                }
+                            }
+                        </td>
+                        <td style="text-align: left;">
+                            @(item.DiaChiNhanHang ?? "Chưa cập nhật")
+                        </td>
+
+                        <td>@item.SDTDatHang</td>
+
+                        <td style="color: #d9534f; font-weight: bold;">
+                            @(item.TongThanhToan.HasValue ? item.TongThanhToan.Value.ToString("N0") : "0") đ
+                        </td>
+
+                        <td>
+                            @if (string.IsNullOrEmpty(item.TrangThai) || item.TrangThai == "Chờ xử lý" || item.TrangThai == "Mới đặt")
+                            {
+                                <span class="status-badge" style="background-color: #f0ad4e; color: white;">
+                                    Mới đặt
+                                </span>
+                                <div style="margin-top: 5px;">
+                                    <a href="@Url.Action("NextProcess", "HoaDon", new { id = item.MaHD, type = 1})" class="btn btn-xs btn-primary">
+                                        <i class="glyphicon glyphicon-arrow-right"></i> Xử lý
+                                    </a>
+                                </div>
+                            }
+                            else if (item.TrangThai == "Đang xử lý")
+                            {
+                                <span class="status-badge" style="background-color: #5bc0de; color: white;">
+                                    Đang xử lý
+                                </span>
+                                <div style="margin-top: 5px;">
+                                    <a href="@Url.Action("NextProcess", "HoaDon", new { id = item.MaHD, type = 2})" class="btn btn-xs btn-success">
+                                        <i class="glyphicon glyphicon-ok"></i> Giao xong
+                                    </a>
+                                </div>
+                            }
+                            else if (item.TrangThai == "Đã giao hàng")
+                            {
+                                <span class="status-badge" style="background-color: #5cb85c; color: white;">
+                                    <i class="glyphicon glyphicon-ok-sign"></i> Hoàn tất
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge" style="background-color: #777; color: white;">
+                                    @item.TrangThai
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <div style="display:flex; flex-direction:column; align-items:center;">
+                                <a href="@Url.Action("Invoice", new { id = item.MaHD })" class="btn btn-info btn-xs btn-action">Chi tiết</a>
+
+                                @if (item.TrangThai != "Đã giao hàng")
+                                {
+                                    <form action="/HoaDon/AdminDelete" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa đơn hàng @maKieuMoi không? Mọi lịch sử bom hàng vẫn sẽ được ghi nhận.');" style="margin-top:3px;">
+                                        <input type="hidden" name="id" value="@item.MaHD" />
+                                        <button type="submit" class="btn btn-danger btn-xs btn-action">Xóa</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

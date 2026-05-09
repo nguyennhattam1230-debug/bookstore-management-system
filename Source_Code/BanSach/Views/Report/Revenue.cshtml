@@ -1,0 +1,508 @@
+﻿@{
+    ViewBag.Title = "Báo Cáo Doanh Thu";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    .kpi-wrapper {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .kpi-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 110px;
+        margin-bottom: 20px;
+        border: 1px solid #f1f2f7;
+        transition: transform 0.2s;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+    .kpi-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .kpi-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+        font-weight: 800;
+        color: #5a5c69;
+        margin: 0;
+    }
+
+    .kpi-icon {
+        font-size: 38px;
+        color: #dddfeb;
+    }
+
+    .kpi-success {
+        border-left: 5px solid #1cc88a;
+    }
+
+    .title-success {
+        color: #1cc88a;
+    }
+
+    .kpi-warning {
+        border-left: 5px solid #f6c23e;
+    }
+
+    .title-warning {
+        color: #f6c23e;
+    }
+
+    .kpi-primary {
+        border-left: 5px solid #4e73df;
+    }
+
+    .title-primary {
+        color: #4e73df;
+    }
+
+    .kpi-info {
+        border-left: 5px solid #36b9cc;
+    }
+
+    .title-info {
+        color: #36b9cc;
+    }
+
+    .nav-tabs > li > a {
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 5px 5px 0 0;
+        padding: 12px 25px;
+        background-color: #f8f9fc;
+        color: #858796;
+        border: 1px solid #ddd;
+        border-bottom: none;
+        margin-right: 5px;
+        cursor: pointer;
+    }
+
+    .nav-tabs > li.active > a, .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-bottom-color: transparent;
+    }
+
+    .nav-tabs > li > a:hover {
+        background-color: #eaecf4;
+    }
+
+    .report-card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+        border: 1px solid #eee;
+    }
+
+    .report-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        background-color: #f8f9fc;
+        border-radius: 8px 8px 0 0;
+    }
+
+    /* CSS cho cột % Tăng trưởng */
+    .growth-up {
+        color: #1cc88a;
+        font-weight: bold;
+    }
+
+    .growth-down {
+        color: #e74a3b;
+        font-weight: bold;
+    }
+
+    .growth-neutral {
+        color: #858796;
+        font-weight: bold;
+    }
+</style>
+
+@if (ViewBag.KPI != null)
+{
+    var kpi = ViewBag.KPI;
+    <div class="row kpi-wrapper">
+        <div class="col-md-3 col-sm-6"><div class="kpi-card kpi-success"><div class="kpi-left"><div class="kpi-title title-success">DOANH THU HÔM NAY</div><div class="kpi-value">@string.Format("{0:N0} đ", kpi.DOANHTHUHOMNAY)</div></div><div class="kpi-icon"><i class="fas fa-dollar-sign"></i></div></div></div>
+        <div class="col-md-3 col-sm-6"><div class="kpi-card kpi-warning"><div class="kpi-left"><div class="kpi-title title-warning">ĐƠN CHỜ XỬ LÝ</div><div class="kpi-value">@kpi.DONHANGCHOXULY Đơn</div></div><div class="kpi-icon"><i class="fas fa-clipboard-list"></i></div></div></div>
+        <div class="col-md-3 col-sm-6"><div class="kpi-card kpi-primary"><div class="kpi-left"><div class="kpi-title title-primary">ĐẦU SÁCH ĐANG BÁN</div><div class="kpi-value">@kpi.TONGDAUSACHCONBAN Cuốn</div></div><div class="kpi-icon"><i class="fas fa-book"></i></div></div></div>
+        <div class="col-md-3 col-sm-6"><div class="kpi-card kpi-info"><div class="kpi-left"><div class="kpi-title title-info">TỔNG KHÁCH HÀNG</div><div class="kpi-value">@kpi.TONGKHACHHANG Người</div></div><div class="kpi-icon"><i class="fas fa-users"></i></div></div></div>
+    </div>
+}
+
+<ul class="nav nav-tabs" style="border-bottom: 2px solid #ddd; margin-bottom: 20px;">
+    <li class="active"><a data-toggle="tab" href="#tab-ngay" style="color: #1cc88a;"><i class="fas fa-calendar-day"></i> Doanh Thu Theo Ngày</a></li>
+    <li><a data-toggle="tab" href="#tab-tuan" style="color: #4e73df;"><i class="fas fa-calendar-week"></i> Doanh Thu Theo Tuần</a></li>
+    <li><a data-toggle="tab" href="#tab-thang" style="color: #f6c23e;"><i class="fas fa-calendar-alt"></i> Doanh Thu Theo Tháng</a></li>
+</ul>
+
+<div class="tab-content">
+
+    <div id="tab-ngay" class="tab-pane active">
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #1cc88a;"><i class="fas fa-chart-line"></i> BIỂU ĐỒ KÉP THEO NGÀY</h6></div>
+            <div class="card-body" style="padding: 20px;"><div style="width: 100%; height: 350px; position: relative;"><canvas id="chartNgay"></canvas></div></div>
+        </div>
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #1cc88a;"><i class="fas fa-table"></i> CHI TIẾT THEO NGÀY</h6></div>
+            <div class="card-body" style="padding: 20px;">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead style="background-color: #f8f9fc;"><tr><th>Ngày</th><th style="text-align: center;">Số Đơn Hàng</th><th style="text-align: right;">Tổng Doanh Thu</th><th style="width: 150px; text-align: center;">Thao tác</th></tr></thead>
+                    <tbody>
+                        @{ int countNgay = 0; }
+                        @if (ViewBag.DoanhThuNgay != null)
+                        {
+                            foreach (var item in ViewBag.DoanhThuNgay)
+                            {
+                                countNgay++;
+                                <tr>
+                                    <td class="align-middle" style="vertical-align: middle;">@string.Format("{0:dd/MM/yyyy}", item.NGAY)</td>
+                                    <td class="align-middle" style="vertical-align: middle; text-align: center;"><span class="badge" style="background-color: #1cc88a;">@item.SODONHANG đơn</span></td>
+                                    <td class="align-middle" style="color:#1cc88a; font-weight:bold; vertical-align: middle; text-align: right;">@string.Format("{0:N0} đ", item.TONGDOANHTHU)</td>
+                                    <td class="align-middle" style="text-align: center; vertical-align: middle;">
+                                        <button class="btn btn-success btn-sm shadow-sm" onclick="xemChiTietNgay(@Convert.ToDateTime(item.NGAY).Day, @Convert.ToDateTime(item.NGAY).Month, @Convert.ToDateTime(item.NGAY).Year, '@string.Format("{0:dd/MM/yyyy}", item.NGAY)')"><i class="fas fa-eye"></i> Xem hóa đơn</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        @if (countNgay == 0)
+                        {
+                            <tr><td colspan="4" class="text-center text-muted" style="padding: 20px;"><em>Chưa có dữ liệu doanh thu</em></td></tr>
+}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-tuan" class="tab-pane">
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #4e73df;"><i class="fas fa-chart-bar"></i> BIỂU ĐỒ KÉP THEO TUẦN</h6></div>
+            <div class="card-body" style="padding: 20px;"><div style="width: 100%; height: 350px; position: relative;"><canvas id="chartTuan"></canvas></div></div>
+        </div>
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #4e73df;"><i class="fas fa-table"></i> CHI TIẾT THEO TUẦN</h6></div>
+            <div class="card-body" style="padding: 20px;">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead style="background-color: #f8f9fc;">
+                        <tr><th>Thời Gian</th><th style="text-align: center;">Số Đơn Hàng</th><th style="text-align: right;">Tổng Doanh Thu</th><th style="text-align: right;">Tăng Trưởng (WoW)</th><th style="text-align: right;">Trung Bình Đơn</th><th style="text-align: center;">Thao Tác</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.DoanhThuTuan != null)
+                        {
+                            var listTuan = (ViewBag.DoanhThuTuan as IEnumerable<BanSach.Controllers.DoanhThuTuanMoi>).ToList();
+                            for (int i = 0; i < listTuan.Count; i++)
+                            {
+                                var item = listTuan[i];
+                                decimal aov = (item.SODONHANG != null && item.SODONHANG > 0) ? (item.TONGDOANHTHU.Value / item.SODONHANG.Value) : 0;
+
+                                // Thuật toán Tính % Tăng trưởng so với tuần liền kề trước đó
+                                string icon = "-"; string cssClass = "growth-neutral"; string percentStr = "0%";
+                                if (i < listTuan.Count - 1)
+                                {
+                                    var prev = listTuan[i + 1];
+                                    if (prev.TONGDOANHTHU > 0)
+                                    {
+                                        decimal percent = Math.Round((item.TONGDOANHTHU.Value - prev.TONGDOANHTHU.Value) / prev.TONGDOANHTHU.Value * 100, 1);
+                                        if (percent > 0) { icon = "▲"; cssClass = "growth-up"; percentStr = "+" + percent + "%"; }
+                                        else if (percent < 0) { icon = "▼"; cssClass = "growth-down"; percentStr = percent + "%"; }
+                                    }
+                                }
+
+                                // Bóc tách chuỗi Tuần (VD: "Tuần 11 / 2026" -> 11 và 2026)
+                                string[] splitData = item.TUANNAM.Replace("Tuần", "").Split('/');
+                                int week = int.Parse(splitData[0].Trim());
+                                int year = int.Parse(splitData[1].Trim());
+
+                                <tr>
+                                    <td class="align-middle" style="vertical-align: middle; font-weight:bold;">@item.TUANNAM</td>
+                                    <td class="align-middle" style="vertical-align: middle; text-align: center;"><span class="badge" style="background-color: #4e73df;">@item.SODONHANG đơn</span></td>
+                                    <td class="align-middle" style="color:#4e73df; font-weight:bold; vertical-align: middle; text-align: right; font-size: 15px;">@string.Format("{0:N0} đ", item.TONGDOANHTHU)</td>
+                                    <td class="align-middle @cssClass" style="vertical-align: middle; text-align: right;">@icon @percentStr</td>
+                                    <td class="align-middle" style="vertical-align: middle; text-align: right; color: #858796; font-weight: bold;">@string.Format("{0:N0} đ", aov)</td>
+                                    <td class="align-middle" style="text-align: center; vertical-align: middle;">
+                                        <button class="btn btn-primary btn-sm shadow-sm" onclick="xemPhanBoTuan(@week, @year, '@item.TUANNAM')"><i class="fas fa-search-dollar"></i> Phân bổ</button>
+                                    </td>
+                                </tr>
+                            }
+                            if (listTuan.Count == 0)
+                            {
+                                <tr><td colspan="6" class="text-center text-muted" style="padding: 20px;"><em>Chưa có dữ liệu doanh thu</em></td></tr>
+}
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-thang" class="tab-pane">
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #f6c23e;"><i class="fas fa-chart-area"></i> BIỂU ĐỒ KÉP THEO THÁNG</h6></div>
+            <div class="card-body" style="padding: 20px;"><div style="width: 100%; height: 350px; position: relative;"><canvas id="chartThang"></canvas></div></div>
+        </div>
+        <div class="report-card">
+            <div class="report-header"><h6 class="m-0 font-weight-bold" style="color: #f6c23e;"><i class="fas fa-table"></i> CHI TIẾT THEO THÁNG</h6></div>
+            <div class="card-body" style="padding: 20px;">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead style="background-color: #f8f9fc;">
+                        <tr><th>Thời Gian</th><th style="text-align: center;">Số Đơn Hàng</th><th style="text-align: right;">Tổng Doanh Thu</th><th style="text-align: right;">Tăng Trưởng (MoM)</th><th style="text-align: right;">Trung Bình Đơn</th><th style="text-align: center;">Thao Tác</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.DoanhThuThang != null)
+                        {
+                            var listThang = (ViewBag.DoanhThuThang as IEnumerable<BanSach.Controllers.DoanhThuThangMoi>).ToList();
+                            for (int i = 0; i < listThang.Count; i++)
+                            {
+                                var item = listThang[i];
+                                decimal aov = (item.SODONHANG != null && item.SODONHANG > 0) ? (item.TONGDOANHTHU.Value / item.SODONHANG.Value) : 0;
+
+                                string icon = "-"; string cssClass = "growth-neutral"; string percentStr = "0%";
+                                if (i < listThang.Count - 1)
+                                {
+                                    var prev = listThang[i + 1];
+                                    if (prev.TONGDOANHTHU > 0)
+                                    {
+                                        decimal percent = Math.Round((item.TONGDOANHTHU.Value - prev.TONGDOANHTHU.Value) / prev.TONGDOANHTHU.Value * 100, 1);
+                                        if (percent > 0) { icon = "▲"; cssClass = "growth-up"; percentStr = "+" + percent + "%"; }
+                                        else if (percent < 0) { icon = "▼"; cssClass = "growth-down"; percentStr = percent + "%"; }
+                                    }
+                                }
+
+                                string[] splitData = item.THANGNAM.Split('/');
+                                int month = int.Parse(splitData[0].Trim());
+                                int year = int.Parse(splitData[1].Trim());
+
+                                <tr>
+                                    <td class="align-middle" style="vertical-align: middle; font-weight:bold;">Tháng @item.THANGNAM</td>
+                                    <td class="align-middle" style="vertical-align: middle; text-align: center;"><span class="badge" style="background-color: #f6c23e;">@item.SODONHANG đơn</span></td>
+                                    <td class="align-middle" style="color:#f6c23e; font-weight:bold; vertical-align: middle; text-align: right; font-size: 15px;">@string.Format("{0:N0} đ", item.TONGDOANHTHU)</td>
+                                    <td class="align-middle @cssClass" style="vertical-align: middle; text-align: right;">@icon @percentStr</td>
+                                    <td class="align-middle" style="vertical-align: middle; text-align: right; color: #858796; font-weight: bold;">@string.Format("{0:N0} đ", aov)</td>
+                                    <td class="align-middle" style="text-align: center; vertical-align: middle;">
+                                        <button class="btn btn-warning btn-sm shadow-sm" style="color: white;" onclick="xemPhanBoThang(@month, @year, 'Tháng @item.THANGNAM')"><i class="fas fa-search-dollar"></i> Phân bổ</button>
+                                    </td>
+                                </tr>
+                            }
+                            if (listThang.Count == 0)
+                            {
+                                <tr><td colspan="6" class="text-center text-muted" style="padding: 20px;"><em>Chưa có dữ liệu doanh thu</em></td></tr>
+}
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="orderDetailModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 8px;">
+            <div class="modal-header" style="background-color: #1cc88a; color: white; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                <h5 class="modal-title" style="font-weight: bold; margin: 0;"><i class="fas fa-list-alt"></i> Chi tiết đơn hàng ngày: <span id="modalDateLabel"></span></h5>
+                <button type="button" class="close" data-dismiss="modal" style="color: white; opacity: 1;"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead style="background-color: #f8f9fc;"><tr><th class="pl-4">Mã Đơn</th><th>Thời Gian</th><th>Tên Khách Hàng</th><th>Số Điện Thoại</th><th style="text-align: right; padding-right: 20px;">Tổng Tiền</th></tr></thead>
+                    <tbody id="tableChiTietBody"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer bg-light" style="border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;"><button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng lại</button></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="phanBoModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 8px;">
+            <div class="modal-header" id="phanBoHeader" style="background-color: #4e73df; color: white; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                <h5 class="modal-title" style="font-weight: bold; margin: 0;"><i class="fas fa-chart-pie"></i> Phân bổ doanh thu: <span id="phanBoTitle"></span></h5>
+                <button type="button" class="close" data-dismiss="modal" style="color: white; opacity: 1;"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead style="background-color: #f8f9fc;"><tr><th class="pl-4">Ngày Ghi Nhận</th><th style="text-align: center;">Số Lượng Đơn</th><th style="text-align: right; padding-right: 20px;">Tổng Doanh Thu</th></tr></thead>
+                    <tbody id="tablePhanBoBody"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer bg-light" style="border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;"><button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng lại</button></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // --- AJAX 1: LẤY CHI TIẾT TỪNG HÓA ĐƠN ---
+    function xemChiTietNgay(day, month, year, dateString) {
+        $('#modalDateLabel').text(dateString);
+        $('#tableChiTietBody').html('<tr><td colspan="5" class="text-center py-4" style="padding: 30px;"><div class="spinner-border text-success"></div><br><span class="mt-2 text-muted">Đang tải dữ liệu...</span></td></tr>');
+        $('#orderDetailModal').modal('show');
+
+        $.ajax({
+            url: '@Url.Action("GetChiTietDonHangTheoNgay", "Report")', type: 'POST', data: { day: day, month: month, year: year },
+            success: function (res) {
+                var html = '';
+                if (res.success && res.data.length > 0) {
+                    $.each(res.data, function (index, item) {
+                        html += '<tr><td style="padding-left: 20px; font-weight: bold; color: #4e73df;">' + item.MaDonHang + '</td><td><span class="label label-warning" style="font-size: 13px; color: #333;"><i class="far fa-clock"></i> ' + item.ThoiGian + '</span></td><td><i class="fas fa-user-circle text-gray-500 mr-1"></i> ' + item.TenKhach + '</td><td>' + (item.SDT != null ? item.SDT : '<span class="text-muted">N/A</span>') + '</td><td style="color:red; font-weight:bold; text-align: right; padding-right: 20px;">' + item.TongTien.toLocaleString('vi-VN') + ' đ</td></tr>';
+                    });
+                } else { html = '<tr><td colspan="5" class="text-center text-warning" style="font-weight: bold; padding: 20px;">Không có đơn hàng nào!</td></tr>'; }
+                $('#tableChiTietBody').html(html);
+            }
+        });
+    }
+
+    // --- AJAX 2: LẤY BÓC TÁCH PHÂN BỔ TUẦN ---
+    function xemPhanBoTuan(week, year, titleStr) {
+        $('#phanBoTitle').text(titleStr);
+        $('#phanBoHeader').css('background-color', '#4e73df');
+        $('#tablePhanBoBody').html('<tr><td colspan="3" class="text-center py-4" style="padding: 30px;"><div class="spinner-border text-primary"></div><br><span class="mt-2 text-muted">Đang trích xuất dữ liệu tuần...</span></td></tr>');
+        $('#phanBoModal').modal('show');
+
+        $.ajax({
+            url: '@Url.Action("GetChiTietTuan", "Report")', type: 'POST', data: { tuan: week, year: year },
+            success: function (res) {
+                var html = '';
+                if (res.success && res.data.length > 0) {
+                    $.each(res.data, function (index, item) {
+                        html += '<tr><td style="padding-left: 20px; font-weight: bold;"><i class="far fa-calendar-alt text-gray-500 mr-1"></i> ' + item.Ngay + '</td><td style="text-align: center;"><span class="badge" style="background-color: #4e73df;">' + item.SoDon + ' đơn</span></td><td style="color:#4e73df; font-weight:bold; text-align: right; padding-right: 20px; font-size: 15px;">' + item.DoanhThu.toLocaleString('vi-VN') + ' đ</td></tr>';
+                    });
+                } else { html = '<tr><td colspan="3" class="text-center text-warning" style="font-weight: bold; padding: 20px;">Không có giao dịch nào trong tuần này!</td></tr>'; }
+                $('#tablePhanBoBody').html(html);
+            }
+        });
+    }
+
+    // --- AJAX 3: LẤY BÓC TÁCH PHÂN BỔ THÁNG ---
+    function xemPhanBoThang(month, year, titleStr) {
+        $('#phanBoTitle').text(titleStr);
+        $('#phanBoHeader').css('background-color', '#f6c23e');
+        $('#tablePhanBoBody').html('<tr><td colspan="3" class="text-center py-4" style="padding: 30px;"><div class="spinner-border text-warning"></div><br><span class="mt-2 text-muted">Đang trích xuất dữ liệu tháng...</span></td></tr>');
+        $('#phanBoModal').modal('show');
+
+        $.ajax({
+            url: '@Url.Action("GetChiTietThang", "Report")', type: 'POST', data: { month: month, year: year },
+            success: function (res) {
+                var html = '';
+                if (res.success && res.data.length > 0) {
+                    $.each(res.data, function (index, item) {
+                        html += '<tr><td style="padding-left: 20px; font-weight: bold;"><i class="far fa-calendar-alt text-gray-500 mr-1"></i> ' + item.Ngay + '</td><td style="text-align: center;"><span class="badge" style="background-color: #f6c23e;">' + item.SoDon + ' đơn</span></td><td style="color:#f6c23e; font-weight:bold; text-align: right; padding-right: 20px; font-size: 15px;">' + item.DoanhThu.toLocaleString('vi-VN') + ' đ</td></tr>';
+                    });
+                } else { html = '<tr><td colspan="3" class="text-center text-warning" style="font-weight: bold; padding: 20px;">Không có giao dịch nào trong tháng này!</td></tr>'; }
+                $('#tablePhanBoBody').html(html);
+            }
+        });
+    }
+
+    // =========================================================
+    // NẠP DỮ LIỆU TỪ C# VÀO MẢNG JAVASCRIPT CHO COMBO CHART
+    // =========================================================
+    var lbl_ngay = [], tien_ngay = [], don_ngay = [];
+    @if (ViewBag.DoanhThuNgay != null) { foreach(var item in ViewBag.DoanhThuNgay) { <text>lbl_ngay.push('@Html.Raw(string.Format("{0:dd/MM/yyyy}", item.NGAY))'); tien_ngay.push(@(Convert.ToInt64(item.TONGDOANHTHU ?? 0))); don_ngay.push(@(Convert.ToInt32(item.SODONHANG ?? 0)));</text> } }
+
+    var lbl_tuan = [], tien_tuan = [], don_tuan = [];
+    @if (ViewBag.DoanhThuTuan != null) { foreach(var item in ViewBag.DoanhThuTuan) { <text>lbl_tuan.push('@Html.Raw(item.TUANNAM)'); tien_tuan.push(@(Convert.ToInt64(item.TONGDOANHTHU ?? 0))); don_tuan.push(@(Convert.ToInt32(item.SODONHANG ?? 0)));</text> } }
+
+    var lbl_thang = [], tien_thang = [], don_thang = [];
+    @if (ViewBag.DoanhThuThang != null) { foreach(var item in ViewBag.DoanhThuThang) { <text>lbl_thang.push('@Html.Raw("Tháng " + item.THANGNAM)'); tien_thang.push(@(Convert.ToInt64(item.TONGDOANHTHU ?? 0))); don_thang.push(@(Convert.ToInt32(item.SODONHANG ?? 0)));</text> } }
+
+    lbl_ngay.reverse(); tien_ngay.reverse(); don_ngay.reverse();
+    lbl_tuan.reverse(); tien_tuan.reverse(); don_tuan.reverse();
+    lbl_thang.reverse(); tien_thang.reverse(); don_thang.reverse();
+
+    if(lbl_ngay.length === 0) { lbl_ngay = ['Trống']; tien_ngay = [0]; don_ngay = [0]; }
+    if(lbl_tuan.length === 0) { lbl_tuan = ['Trống']; tien_tuan = [0]; don_tuan = [0]; }
+    if(lbl_thang.length === 0) { lbl_thang = ['Trống']; tien_thang = [0]; don_thang = [0]; }
+
+    // =========================================================
+    // HÀM TẠO COMBO CHART (ĐƯỜNG + CỘT) ĐỈNH CAO NHƯ SHOPEE
+    // =========================================================
+    function createComboChart(canvasId, labels, dataTien, dataDon, colorMain) {
+        var ctx = document.getElementById(canvasId).getContext('2d');
+        return new Chart(ctx, {
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        type: 'line', label: 'Doanh Thu (VNĐ)', data: dataTien,
+                        borderColor: colorMain, backgroundColor: colorMain,
+                        borderWidth: 3, tension: 0.3, pointRadius: 4, pointHoverRadius: 6,
+                        yAxisID: 'y'
+                    },
+                    {
+                        type: 'bar', label: 'Số Đơn Hàng', data: dataDon,
+                        backgroundColor: 'rgba(150, 150, 150, 0.2)', hoverBackgroundColor: 'rgba(150, 150, 150, 0.4)',
+                        borderRadius: 4, yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false }, // Trỏ 1 điểm hiện ngay 2 thông số
+                scales: {
+                    y: { type: 'linear', position: 'left', ticks: { callback: function(v) { return v.toLocaleString('vi-VN') + ' đ'; } } },
+                    y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: function(v) { return v + ' đơn'; } } }
+                }
+            }
+        });
+    }
+
+    var chartNgayObj = null;
+    var chartTuanObj = null;
+    var chartThangObj = null;
+
+    $(document).ready(function() {
+        // Vẽ biểu đồ Ngày lúc vừa vào trang
+        chartNgayObj = createComboChart('chartNgay', lbl_ngay, tien_ngay, don_ngay, '#1cc88a');
+
+        // BỌC THÉP: Hệ thống Watchdog gác cổng, ép biểu đồ phải bung kích thước chuẩn khi Tab hiện ra
+        setInterval(function() {
+            var isTuanVisible = $('#tab-tuan').is(':visible');
+            var isThangVisible = $('#tab-thang').is(':visible');
+
+            if (isTuanVisible) {
+                if (chartTuanObj === null) {
+                    chartTuanObj = createComboChart('chartTuan', lbl_tuan, tien_tuan, don_tuan, '#4e73df');
+                } else {
+                    var canvasTuan = document.getElementById('chartTuan');
+                    if (canvasTuan && (canvasTuan.clientHeight === 0 || canvasTuan.clientWidth === 0)) { chartTuanObj.resize(); }
+                }
+            }
+
+            if (isThangVisible) {
+                if (chartThangObj === null) {
+                    chartThangObj = createComboChart('chartThang', lbl_thang, tien_thang, don_thang, '#f6c23e');
+                } else {
+                    var canvasThang = document.getElementById('chartThang');
+                    if (canvasThang && (canvasThang.clientHeight === 0 || canvasThang.clientWidth === 0)) { chartThangObj.resize(); }
+                }
+            }
+        }, 500);
+    });
+</script>

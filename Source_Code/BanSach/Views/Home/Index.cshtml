@@ -1,0 +1,594 @@
+﻿@model PagedList.IPagedList<BanSach.Models.SanPham>
+@using PagedList.Mvc
+@using BanSach.Models
+@{
+    ViewBag.Title = "Nhà sách Tâm Đức";
+    Layout = "/Views/Shared/_Layout_Home.cshtml";
+    int idKH = 0;
+    string userRole = "";
+
+    // Xử lý lấy thông tin người dùng an toàn
+    if (User.Identity.IsAuthenticated)
+    {
+        using (NhaSachEntities db = new NhaSachEntities())
+        {
+            var user = db.TaiKhoans.FirstOrDefault(u => u.Username == User.Identity.Name);
+            if (user != null)
+            {
+                userRole = user.Role;
+                var kh = db.KhachHangs.FirstOrDefault(u => u.UsernameKH == User.Identity.Name);
+                if (kh != null) { idKH = (int)kh.MaKH; }
+            }
+        }
+    }
+
+    var sachGoiY = ViewBag.SachGoiYCaNhan as IEnumerable<BanSach.Models.SanPham>;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+@if (ViewBag.PromoVoucher != null)
+{
+    var promo = ViewBag.PromoVoucher as BanSach.Models.VOUCHER;
+
+    <div class="modal fade" id="welcomePromoModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="background: linear-gradient(135deg, #d32f2f, #b71c1c); color: white; border-radius: 20px; border: 4px solid #ffeb3b; overflow: hidden;">
+                <div class="modal-body text-center p-5">
+                    <button type="button" class="close" data-dismiss="modal" style="color: white; font-size: 2rem; opacity: 1; outline: none;">&times;</button>
+                    <div class="promo-icon mb-3">
+                        <i class="fas fa-gift" style="font-size: 4rem; color: #ffeb3b;"></i>
+                    </div>
+                    <h2 class="font-weight-bold" style="color: #ffeb3b; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">🔥 SIÊU ƯU ĐÃI THÁNG NÀY 🔥</h2>
+                    <p style="font-size: 1.1rem;">Chào mừng bạn đến với <strong>Nhà Sách Tâm Đức</strong>!</p>
+
+                    <div class="promo-box" style="background: white; color: #d32f2f; padding: 15px; border-radius: 12px; margin: 20px 0; border: 2px dashed #d32f2f; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        <p class="mb-1" style="font-weight: bold; text-transform: uppercase; font-size: 0.9rem;">Nhập mã giảm giá tại giỏ hàng:</p>
+                        <h1 class="display-4 font-weight-bold" id="couponCode" style="margin: 0;">@promo.MAVOUCHER</h1>
+                        <button class="btn btn-sm btn-outline-danger mt-2" onclick="copyCoupon('@promo.MAVOUCHER')">
+                            <i class="fas fa-copy"></i> Sao chép mã
+                        </button>
+                    </div>
+
+                    <p class="mb-4">
+                        Giảm ngay <strong>@promo.PHANTRAMGIAM%</strong>
+                        (Tối đa @(promo.GIAMTOIDA.HasValue ? promo.GIAMTOIDA.Value.ToString("N0") : "0")đ)<br />
+                        Cho đơn hàng từ <strong>@(promo.DONTOITHIEU.HasValue ? promo.DONTOITHIEU.Value.ToString("N0") : "0")đ</strong>
+                    </p>
+                    <button class="btn btn-warning btn-lg px-5 font-weight-bold" data-dismiss="modal" style="border-radius: 50px; color: #830000; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        MUA SẮM NGAY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="sidebar">
+    <div class="modern-sidebar">
+        <div class="filter-card">
+            <h3 class="filter-title"><i class="fas fa-filter"></i> BỘ LỌC TÌM KIẾM</h3>
+            <form action="/Home/Index" method="get" class="search-form">
+                <input type="hidden" name="type" value="2" />
+                <div class="search-input-wrapper">
+                    <input type="text" name="search_text" placeholder="Nhập từ khóa..." class="modern-input" value="@ViewBag.search_text" autocomplete="off" />
+                    <button type="submit" class="modern-search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="select-wrapper">
+                    <i class="fas fa-list-ul select-icon"></i>
+                    <select name="filter" class="modern-select">
+                        <option value="name" @(ViewBag.filter == "name" ? "selected" : "")>Tìm theo Tên sách</option>
+                        <option value="category" @(ViewBag.filter == "category" ? "selected" : "")>Tìm theo Thể loại</option>
+                        <option value="author" @(ViewBag.filter == "author" ? "selected" : "")>Tìm theo Tác giả</option>
+                        <option value="publisher" @(ViewBag.filter == "publisher" ? "selected" : "")>Tìm theo Nhà XB</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-card">
+            <h3 class="filter-title"><i class="fas fa-tags"></i> KHOẢNG GIÁ</h3>
+            <form action="/Home/Index" method="get" class="price-form">
+                <input type="hidden" name="type" value="3" />
+                <div class="radio-group">
+                    <label class="modern-radio">
+                        <input type="radio" name="price_range" value="<100" @(ViewBag.price_range == "<100" ? "checked" : "") onchange="this.form.submit()" />
+                        <span class="radio-mark"></span> Dưới 100.000 đ
+                    </label>
+                    <label class="modern-radio">
+                        <input type="radio" name="price_range" value="100-300" @(ViewBag.price_range == "100-300" ? "checked" : "") onchange="this.form.submit()" />
+                        <span class="radio-mark"></span> 100.000 đ - 300.000 đ
+                    </label>
+                    <label class="modern-radio">
+                        <input type="radio" name="price_range" value=">300" @(ViewBag.price_range == ">300" ? "checked" : "") onchange="this.form.submit()" />
+                        <span class="radio-mark"></span> Trên 300.000 đ
+                    </label>
+                </div>
+            </form>
+        </div>
+
+        <div class="result-count-card">
+            <i class="fas fa-layer-group"></i> Hiện có: <strong>@ViewBag.itemCount</strong> sản phẩm
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    @if (sachGoiY != null && sachGoiY.Any())
+    {
+        <div class="ai-suggestion-box">
+            <h3 class="ai-title">
+                <span><i class="fas fa-magic"></i> GỢI Ý DÀNH RIÊNG CHO BẠN</span>
+                <span class="ai-subtitle">Dựa trên lịch sử mua sắm &raquo;</span>
+            </h3>
+            <div class="scroll-container">
+                @foreach (var item in sachGoiY)
+                {
+                    <div class="ai-item" onclick="location.href='@Url.Action("Details", "SanPhams", new { id = item.MaSach })'">
+                        <div class="ai-img-wrapper">
+                            <img src="@Url.Content(item.AnhMinhHoa ?? "~/images/book_default.png")" alt="@item.TuaSach" />
+                        </div>
+                        <h5 title="@item.TuaSach">@item.TuaSach</h5>
+                        <div class="ai-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="ai-sold">| @item.LuotBan_HienThi</span>
+                        </div>
+                        <p class="ai-price">@(item.DonGia.HasValue ? item.DonGia.Value.ToString("N0") : "0") đ</p>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="show-products">
+        @if (Model.Count == 0)
+        {
+            <div class="no-results">
+                <i class="fas fa-search-minus" style="font-size: 60px; color: #eee;"></i>
+                <p>Rất tiếc, không tìm thấy sách phù hợp!</p>
+            </div>
+        }
+        @foreach (var item in Model)
+        {
+            <form action="/GioHang/AddItem" method="post" class="elements">
+                <div class="product-image">
+                    <a href="@Url.Action("Details", "SanPhams", new { id = item.MaSach })">
+                        <img src="@Url.Content(item.AnhMinhHoa ?? "~/images/book_default.png")" />
+                    </a>
+                </div>
+
+                <div class="product-info">
+                    <label class="kind">@(item.LoaiSach != null ? item.LoaiSach.TenLoai : "Tổng hợp")</label>
+                    <label class="name">
+                        <a href="@Url.Action("Details", "SanPhams", new { id = item.MaSach })">@item.TuaSach</a>
+                    </label>
+                    <div class="rating-box">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="sold-count">(@item.LuotBan_HienThi đã bán)</span>
+                    </div>
+                </div>
+
+                <div class="product-btn">
+                    <button type="button" id="info" onclick="location.href='@Url.Action("Details", "SanPhams",new { id = item.MaSach })'"><i class="fas fa-eye"></i></button>
+                    <button type="button" id="price">@(item.DonGia.HasValue ? item.DonGia.Value.ToString("N0") : "0") đ</button>
+                    <input name="MaSach" value="@item.MaSach" type="hidden" />
+                    <input name="MaKH" value="@idKH" type="hidden" />
+
+                    @if (userRole == "admin")
+                    {
+                        <button type="button" id="buy" disabled style="background-color: #999;"><i class="fas fa-user-shield"></i></button>
+                    }
+                    else
+                    {
+                        if (item.SoLuong > 0)
+                        {
+                            <input type="number" name="quantity" min="1" max="@item.SoLuong" value="1" id="quantity" />
+                            <button type="submit" id="buy"><i class="fas fa-cart-plus"></i></button>
+                        }
+                        else
+                        {
+                            <button type="button" id="buy" disabled style="background-color: #ccc; width: 30%"><i class="fas fa-ban"></i></button>
+                        }
+                    }
+                </div>
+            </form>
+        }
+    </div>
+
+    <div class="page-number">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, type = ViewBag.type, kind = ViewBag.kind, search_text = ViewBag.search_text, filter = ViewBag.filter, price_range = ViewBag.price_range }))
+    </div>
+</div>
+
+<style>
+    /* Tổng thể */
+    .main {
+        width: 75%;
+        float: right;
+        padding: 0 15px;
+    }
+
+    .sidebar {
+        width: 25%;
+        float: left;
+        padding: 0 15px;
+    }
+
+    /* AI Box */
+    .ai-suggestion-box {
+        background: #fffbf0;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #fcebb6;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .ai-title {
+        color: #d35400;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px dashed #f39c12;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    .ai-subtitle {
+        font-size: 13px;
+        font-weight: normal;
+        color: #888;
+    }
+
+    .scroll-container {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+
+    .ai-item {
+        flex: 0 0 auto;
+        width: 170px;
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .ai-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+    .ai-img-wrapper {
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+        .ai-img-wrapper img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+    .ai-item h5 {
+        font-size: 14px;
+        height: 36px;
+        overflow: hidden;
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .ai-rating {
+        font-size: 11px;
+        color: #f39c12;
+        margin-bottom: 5px;
+    }
+
+    .ai-sold {
+        color: #888;
+        margin-left: 5px;
+    }
+
+    .ai-price {
+        color: #d70018;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    /* Sidebar */
+    .modern-sidebar {
+        width: 100%;
+    }
+
+    .filter-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .filter-title {
+        font-size: 15px;
+        font-weight: bold;
+        border-bottom: 2px solid #f8f9fa;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+        .filter-title i {
+            color: #d70018;
+            margin-right: 8px;
+        }
+
+    .search-input-wrapper {
+        display: flex;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .modern-input {
+        flex: 1;
+        border: none;
+        padding: 8px 12px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .modern-search-btn {
+        border: none;
+        background: #f8f9fa;
+        padding: 0 15px;
+        cursor: pointer;
+        border-left: 1px solid #ddd;
+    }
+
+        .modern-search-btn:hover {
+            background: #d70018;
+            color: white;
+        }
+
+    .modern-select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modern-radio {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .radio-mark {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #ccc;
+        border-radius: 50%;
+        margin-right: 10px;
+        position: relative;
+    }
+
+    input[type="radio"]:checked + .radio-mark {
+        border-color: #d70018;
+    }
+
+        input[type="radio"]:checked + .radio-mark::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #d70018;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .result-count-card {
+        background: #fff5f5;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        color: #d70018;
+        font-weight: bold;
+        border: 1px solid #ffebeb;
+    }
+
+    /* Product Grid */
+    .show-products {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2%;
+    }
+
+    .elements {
+        width: 23.5%;
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        overflow: hidden;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .elements:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+    .product-image {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    }
+
+        .product-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+    .product-info {
+        padding: 10px;
+        text-align: center;
+        flex-grow: 1;
+    }
+
+    .kind {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+    }
+
+    .name {
+        font-size: 14px;
+        font-weight: bold;
+        height: 40px;
+        overflow: hidden;
+        display: block;
+        margin: 5px 0;
+    }
+
+        .name a {
+            color: #333;
+            text-decoration: none;
+        }
+
+    .rating-box {
+        font-size: 11px;
+        color: #f39c12;
+    }
+
+    .sold-count {
+        color: #888;
+        margin-left: 5px;
+    }
+
+    .product-btn {
+        display: flex;
+        border-top: 1px solid #eee;
+        height: 40px;
+    }
+
+        .product-btn button {
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+    #info {
+        width: 20%;
+        background: #f8f9fa;
+        color: #666;
+        border-right: 1px solid #eee;
+    }
+
+    #price {
+        width: 50%;
+        background: white;
+        color: #d70018;
+        font-weight: bold;
+        cursor: default;
+    }
+
+    #quantity {
+        width: 15%;
+        border: none;
+        border-left: 1px solid #eee;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    #buy {
+        width: 15%;
+        background: #d70018;
+        color: white;
+        border-left: 1px solid #eee;
+    }
+
+        #buy:hover {
+            background: #b71c1c;
+        }
+
+    /* Modal hiệu ứng */
+    .close:focus {
+        outline: none;
+    }
+
+    .promo-box {
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.02);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+        // Kiểm tra xem mã Modal có đang tồn tại trên trang không
+        if ($('#welcomePromoModal').length > 0) {
+            // Tự động hiện banner chào mừng sau 1.5 giây
+            setTimeout(function () {
+                $('#welcomePromoModal').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#welcomePromoModal').modal('show');
+            }, 1500);
+        }
+    });
+
+    // Hàm sao chép mã coupon
+    function copyCoupon(code) {
+        navigator.clipboard.writeText(code).then(function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Đã sao chép!',
+                text: 'Mã ' + code + ' đã được lưu vào bộ nhớ tạm.',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        });
+    }
+</script>

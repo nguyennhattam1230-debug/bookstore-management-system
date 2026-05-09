@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+@using BanSach.Models
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/favicon.ico" rel="icon" />
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        body {
+            background-color: white;
+            padding-top: 51px;
+            padding-bottom: 100px;
+            max-width: 100%;
+        }
+
+        .header {
+            border-bottom: 2px solid #ff4c4c;
+            border-radius: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding-left: 10px;
+            padding-right: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navbar-brand {
+            padding: 0;
+            border: none;
+            background-color: transparent;
+            outline: none;
+        }
+
+        .header button {
+            background-color: transparent;
+            border: none;
+            border-radius: 0;
+            outline: none;
+            color: black;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+            .header button:hover,
+            .header button:focus {
+                color: #ff4c4c;
+            }
+
+        .logo {
+            width: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login {
+            width: 10%;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown Content (Hidden by Default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 168px;
+            right: 0;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+            /* Links inside the dropdown */
+            .dropdown-content button {
+                display: block;
+                color: black;
+                padding: 12px 16px;
+                width: 100%;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+                /* Change color of dropdown links on hover */
+                .dropdown-content button:hover,
+                .dropdown-content button:focus {
+                    background-color: black;
+                    color: white;
+                }
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+    <style>
+        .wrapper {
+            margin-top: 25px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            background-color: #ffdfdf;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+            .sidebar h1 {
+                margin: 0 auto;
+                margin-bottom: 10px;
+                text-align: center;
+                font-size: 28px;
+                color: black;
+                font-family: 'Times New Roman';
+                font-weight: bold;
+            }
+
+        .sidebar-btn {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+            .sidebar-btn button {
+                border: none;
+                outline: none;
+                background-color: green;
+                color: white;
+                min-width: 160px;
+                height: 45px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+                .sidebar-btn button:hover {
+                    background-color: black;
+                    color: white;
+                }
+
+            /* Thêm class icon cho đẹp */
+            .sidebar-btn i, .sidebar-btn span {
+                margin-right: 5px;
+            }
+
+        .main {
+            width: 100%;
+            border: 1px solid #ddd;
+            padding: 20px;
+            background-color: #fff;
+            min-height: 500px;
+            border-radius: 5px;
+        }
+    </style>
+    @{
+        // Code xử lý hiển thị Avatar và Role người dùng
+        int count = 0, id = 0;
+        string role = "anonymous", image_account = "";
+
+        if (User.Identity.IsAuthenticated)
+        {
+            NhaSachEntities db = new NhaSachEntities();
+
+            // Lấy ID Khách hàng từ Username
+            var findId = (from u in db.KhachHangs
+                          where u.UsernameKH == User.Identity.Name
+                          select u.MaKH).FirstOrDefault();
+
+            // Ép kiểu an toàn để tránh lỗi
+            if (findId != null)
+            {
+                id = Convert.ToInt32(findId);
+            }
+
+            // Kiểm tra Role (Admin hay User)
+            var userRole = (from u in db.TaiKhoans
+                            where u.Username == User.Identity.Name
+                            select u.Role).FirstOrDefault();
+
+            if (userRole != null)
+            {
+                role = userRole;
+            }
+
+            // Lấy ảnh đại diện tương ứng
+            if (role == "admin")
+            {
+                image_account = (from u in db.Admins
+                                 where u.UsernameAD == User.Identity.Name
+                                 select u.AnhDaiDien).FirstOrDefault();
+            }
+            else
+            {
+                image_account = (from u in db.KhachHangs
+                                 where u.UsernameKH == User.Identity.Name
+                                 select u.AnhDaiDien).FirstOrDefault();
+            }
+
+            // Đếm giỏ hàng (nếu cần dùng sau này)
+            count = db.GioHangs.Count(x => x.MaKH == id && x.MaDH == null);
+        }
+    }
+</head>
+<body>
+    <div class="navbar navbar-fixed-top header">
+        <div class="cart">
+            <button onclick="location.href='/Home/Index'"><span class="glyphicon glyphicon-circle-arrow-left"></span> Quay lại Shop</button>
+        </div>
+        <div class="logo">
+            <button class="navbar-brand" onclick="location.href='/Home/Index'"><img src="~/images/logo.png" height="50" width="50" /> <b>NHÀ SÁCH TÂM ĐỨC</b></button>
+        </div>
+        <div class="login">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="dropdown">
+                    <button class="dropbtn" style="display:flex; align-items:center; gap:5px;">
+                        <img src="@Url.Content(image_account ?? "~/images/avatar_icon.png")" height="30" width="30" class="img-circle" />
+                        @if (role == "admin")
+                        {<span style="color:blue;">@User.Identity.Name (Admin)</span> }
+                    else
+                    { <span>@User.Identity.Name</span>}
+                    </button>
+                    <div class="dropdown-content">
+                        <button onclick="location.href='@Url.Action("_Profile","Account", new { username = User.Identity.Name})'"><i class="glyphicon glyphicon-user"></i> Trang cá nhân</button>
+                        <button onclick="location.href='/Account/Logout'"><i class="glyphicon glyphicon-log-out"></i> Đăng xuất</button>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <button onclick="location.href='@Url.Action("Login","Account")'"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</button>
+            }
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="sidebar">
+            <h1>HỆ THỐNG QUẢN TRỊ</h1><hr />
+            <div class="sidebar-btn">
+                <button onclick="location.href='/KhachHangs/Index'"><i class="glyphicon glyphicon-user"></i> Khách hàng</button>
+                <button onclick="location.href='/SanPhams/Index'"><i class="glyphicon glyphicon-book"></i> Sản phẩm</button>
+                <button onclick="location.href='/HoaDon/Index'"><i class="glyphicon glyphicon-list-alt"></i> Đơn hàng</button>
+
+                <button style="background-color: #20c9a6;" onclick="location.href='/PhieuNhap/Index'">
+                    <i class="glyphicon glyphicon-transfer"></i> Lịch sử nhập kho
+                </button>
+
+                <button style="background-color: #d9534f;" onclick="location.href='/PhieuNhap/Create'"><i class="glyphicon glyphicon-import"></i> Nhập kho sách</button>
+
+                <button style="background-color: #f0ad4e;" onclick="location.href='/Report/TopSeller'">
+                    <i class="glyphicon glyphicon-stats"></i> Top Bán Chạy
+                </button>
+
+                <button style="background-color: #5bc0de;" onclick="location.href='/Report/Revenue'">
+                    <i class="glyphicon glyphicon-usd"></i> Doanh Thu
+                </button>
+
+                <button style="background-color: #c9302c;" onclick="location.href='/Report/OutOfStock'">
+                    <i class="glyphicon glyphicon-alert"></i> Sắp Hết Hàng
+                </button>
+
+                <button style="background-color: #858796;" onclick="location.href='/Report/DeadStock'">
+                    <i class="glyphicon glyphicon-hourglass"></i> Tồn Kho Chết ☠️
+                </button>
+
+                <button style="background-color: #eb9316;" onclick="location.href='/Report/VipCustomer'">
+                    <i class="glyphicon glyphicon-star"></i> Khách VIP
+                </button>
+
+                <button style="background-color: #6f42c1;" onclick="location.href='/Report/CustomerRFM'">
+                    <i class="glyphicon glyphicon-signal"></i> Phân Tích RFM
+                </button>
+
+                <button style="background-color: #31b0d5;" onclick="location.href='/Report/CategoryStats'">
+                    <i class="glyphicon glyphicon-th-list"></i> Thống Kê Loại
+                </button>
+
+                <button style="background-color: #c9302c;" onclick="location.href='/Report/PendingOrders'">
+                    <i class="glyphicon glyphicon-fire"></i> Đơn Mới 🔥
+                </button>
+
+                <button style="background-color: #6f42c1;" onclick="location.href='/Report/YearlyRevenue'">
+                    <i class="glyphicon glyphicon-calendar"></i> Doanh Thu Năm (MV)
+                </button>
+
+                <button style="background-color: #e91e63;" onclick="location.href='/Vouchers/Index'">
+                    <i class="glyphicon glyphicon-tags"></i> 🎟️ Mã Voucher
+                </button>
+
+                <button style="background-color: #20c997;" onclick="location.href='/HoaDon/GioHangBoQuen'">
+                    <i class="glyphicon glyphicon-shopping-cart"></i> Giỏ Hàng Quên
+                </button>
+            </div>
+        </div>
+
+        <div class="main">
+            @RenderBody()
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 50px; color: #888;">
+        <p>&copy; 2026 - Nhà Sách HUFLIT - Sinh viên thực hiện: @User.Identity.Name</p>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

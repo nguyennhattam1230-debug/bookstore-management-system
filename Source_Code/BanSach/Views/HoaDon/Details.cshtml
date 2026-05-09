@@ -1,0 +1,95 @@
+﻿@model BanSach.Models.HoaDon
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<h2 class="text-center text-primary" style="margin-top:20px; font-weight: bold;">CHI TIẾT ĐƠN HÀNG #@Model.MaHD</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-info shadow-sm">
+            <div class="panel-heading">
+                <h3 class="panel-title" style="font-weight: bold;"><i class="glyphicon glyphicon-user"></i> Thông tin khách hàng</h3>
+            </div>
+            <div class="panel-body" style="line-height: 1.8;">
+                <p><strong>Họ tên:</strong> @(Model.TenKhach ?? "Khách vãng lai")</p>
+                <p><strong>Ngày đặt:</strong> @string.Format("{0:dd/MM/yyyy HH:mm}", Model.NgayLapHD)</p>
+                <p><strong>SĐT Giao hàng:</strong> @Model.SDTDatHang</p>
+                <p><strong>Địa chỉ giao:</strong> @Model.DiaChiNhanHang</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel panel-danger shadow-sm">
+            <div class="panel-heading">
+                <h3 class="panel-title" style="font-weight: bold;"><i class="glyphicon glyphicon-usd"></i> Tình trạng đơn hàng</h3>
+            </div>
+            <div class="panel-body" style="line-height: 1.8;">
+                <p><strong>Tổng tiền:</strong> <span class="text-danger" style="font-size:18px; font-weight: bold;">@string.Format("{0:N0} đ", Model.TongThanhToan)</span></p>
+
+                <p>
+                    <strong>Trạng thái:</strong>
+                    @if (Model.TrangThai == "Mới đặt")
+                    {
+                        <span class="label label-primary" style="font-size: 13px;">Mới đặt</span>
+                    }
+                    else if (Model.TrangThai == "Đã giao hàng")
+                    {
+                        <span class="label label-success" style="font-size: 13px;">Đã giao hàng</span>
+                    }
+                    else if (Model.TrangThai == "Đã hủy")
+                    {
+                        <span class="label label-default" style="font-size: 13px;">Đã hủy</span>
+                    }
+                    else
+                    {
+                        <span class="label label-warning" style="font-size: 13px;">@Model.TrangThai</span>
+                    }
+                </p>
+
+                <p>
+                    <strong>Thanh toán: </strong>
+                    @if (Model.TrangThai == "Đã giao hàng" || Model.TrangThai == "Hoàn tất")
+                    {
+                        <span class="label label-success" style="font-size: 13px;">
+                            <i class="glyphicon glyphicon-ok-sign"></i> Đã thanh toán
+                        </span>
+                    }
+                    else if (Model.TrangThai == "Đã hủy")
+                    {
+                        <span class="label label-default" style="font-size: 13px;">
+                            <i class="glyphicon glyphicon-ban-circle"></i> Hủy thu tiền
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="label label-warning" style="font-size: 13px; color: #fff;">
+                            <i class="glyphicon glyphicon-exclamation-sign"></i> Chưa thanh toán
+                        </span>
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="margin-top:20px;">
+    <div class="col-md-12 text-center">
+        <a href="/Report/PendingOrders" class="btn btn-default" style="margin-right: 10px;">
+            <i class="glyphicon glyphicon-arrow-left"></i> Quay lại danh sách
+        </a>
+
+        @if (Model.TrangThai == "Mới đặt" || Model.TrangThai == "Chờ xử lý")
+        {
+            <a href="@Url.Action("NextProcess", "HoaDon", new { id = Model.MaHD, type = 1 })" class="btn btn-warning" style="margin-right: 10px;">
+                <i class="glyphicon glyphicon-ok-circle"></i> Xác nhận đơn
+            </a>
+            <a href="@Url.Action("NextProcess", "HoaDon", new { id = Model.MaHD, type = 2 })" class="btn btn-success">
+                <i class="glyphicon glyphicon-saved"></i> Đã giao hàng
+            </a>
+        }
+    </div>
+</div>

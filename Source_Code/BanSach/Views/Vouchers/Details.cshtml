@@ -1,0 +1,59 @@
+﻿@model BanSach.Models.VOUCHER
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>VOUCHER</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.PHANTRAMGIAM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PHANTRAMGIAM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIAMTOIDA)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIAMTOIDA)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DONTOITHIEU)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DONTOITHIEU)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.HANSUDUNG)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HANSUDUNG)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOLUONGCONLAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOLUONGCONLAI)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MAVOUCHER }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,125 @@
+﻿@model IEnumerable<BanSach.Models.VOUCHER>
+
+@{
+    ViewBag.Title = "Kho Voucher Ưu Đãi";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<style>
+    .voucher-container {
+        background-color: #f8f9fa;
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    .voucher-card {
+        display: flex;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+        position: relative;
+        border: 1px solid #eee;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .voucher-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .voucher-left {
+        width: 30%;
+        background: linear-gradient(135deg, #ff5252, #f44336);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        border-right: 2px dashed #fff;
+    }
+
+        .voucher-left h3 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+    .voucher-right {
+        width: 70%;
+        padding: 20px;
+    }
+
+    .voucher-code {
+        background: #fff3f3;
+        border: 1px dashed #f44336;
+        color: #f44336;
+        padding: 5px 15px;
+        font-weight: bold;
+        border-radius: 5px;
+        display: inline-block;
+    }
+
+    .btn-copy {
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 20px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+<div class="voucher-container">
+    <div class="text-center mb-5">
+        <h1 class="font-weight-bold" style="color: #d32f2f;">🎟️ KHO VOUCHER ƯU ĐÃI 🎟️</h1>
+        <p class="lead">Lấy mã ngay để nhận ưu đãi cực khủng từ Nhà Sách!</p>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-6">
+                <div class="voucher-card">
+                    <div class="voucher-left">
+                        <h3>@item.PHANTRAMGIAM%</h3>
+                        <p>GIẢM GIÁ</p>
+                    </div>
+                    <div class="voucher-right">
+                        <span class="voucher-code">@item.MAVOUCHER</span>
+                        <h5 class="mt-2 font-weight-bold text-dark">Giảm tối đa: @(item.GIAMTOIDA.HasValue ? item.GIAMTOIDA.Value.ToString("N0") : "0")đ</h5>
+                        <p class="small mb-1 text-muted">Đơn tối thiểu: @(item.DONTOITHIEU.HasValue ? item.DONTOITHIEU.Value.ToString("N0") : "0")đ</p>
+
+                        <p class="small">
+                            <i class="fa fa-clock-o"></i> Hạn dùng:
+                            <span class="text-danger font-weight-bold">
+                                @(item.HANSUDUNG.HasValue ? item.HANSUDUNG.Value.ToString("dd/MM/yyyy") : "Không thời hạn")
+                            </span>
+                        </p>
+
+                        <div class="text-right">
+                            <button class="btn-copy" onclick="copyToClipboard('@item.MAVOUCHER')">
+                                <i class="fa fa-copy"></i> Sao chép mã
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(function () {
+            Swal.fire({
+                icon: 'success', title: 'Đã sao chép mã!',
+                text: 'Hãy sử dụng mã ' + text + ' khi thanh toán nhé.',
+                timer: 2000, showConfirmButton: false
+            });
+        });
+    }
+</script>

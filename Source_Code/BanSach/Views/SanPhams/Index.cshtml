@@ -1,0 +1,143 @@
+﻿@model IEnumerable<BanSach.Models.SanPham>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<style>
+    .header-info {
+        width: 100%;
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .header-info h1 {
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            color: #333;
+        }
+
+    .btn-create {
+        background-color: #5cb85c;
+        color: white;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+        .btn-create:hover {
+            background-color: #449d44;
+            color: white;
+        }
+
+    .main-info {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+        background-color: white;
+    }
+
+    table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 12px 8px;
+    }
+
+    td {
+        border-bottom: 1px solid #eee;
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    tr:hover {
+        background-color: #f9f9f9;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .action-links a {
+        text-decoration: none;
+        margin: 0 3px;
+        font-weight: bold;
+    }
+
+    .price-text {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+<div class="header-info">
+    <h1>QUẢN LÝ KHO SÁCH</h1>
+    <a href="@Url.Action("Create")" class="btn-create">
+        <i class="glyphicon glyphicon-plus"></i> Thêm sách mới
+    </a>
+</div>
+
+<div class="main-info">
+    <table>
+        <thead>
+            <tr>
+                <th width="25%">Tựa sách</th>
+                <th width="12%">Ngày xuất bản</th>
+                <th width="10%">Số lượng</th>
+                <th width="12%">Đơn giá</th>
+                <th width="10%">Loại</th>
+                <th width="12%">Nhà xuất bản</th>
+                <th width="10%">Tác giả</th>
+                <th width="10%">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-left">
+                        <strong>@Html.DisplayFor(modelItem => item.TuaSach)</strong>
+                    </td>
+                    <td>
+                        @* Sửa lỗi Nullable cho Ngày xuất bản *@
+                        @(item.NgayXuatBan.HasValue ? item.NgayXuatBan.Value.ToString("dd-MM-yyyy") : "Chưa cập nhật")
+                    </td>
+                    <td style="font-weight:bold; color: @(item.SoLuong < 10 ? "red" : "black")">
+                        @Html.DisplayFor(modelItem => item.SoLuong)
+                    </td>
+                    <td class="price-text">
+                        @* Sửa lỗi Nullable cho Đơn giá và định dạng tiền tệ *@
+                        @(item.DonGia.HasValue ? item.DonGia.Value.ToString("N0") : "0") đ
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LoaiSach.TenLoai)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NhaXuatBan1.TenNXB)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TacGia1.TenTacGia)
+                    </td>
+                    <td class="action-links">
+                        <a href="@Url.Action("Edit", new { id = item.MaSach })" style="color: #337ab7;">Sửa</a> |
+                        <a href="@Url.Action("Details", new { id = item.MaSach })" style="color: #5bc0de;">Xem</a> |
+                        <a href="@Url.Action("Delete", new { id = item.MaSach })" style="color: #d9534f;">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4b301ddfc35b48c2b1a46deea780a8b1" Name="Diagram1" ZoomLevel="70">
+        <EntityTypeShape EntityType="NhaSachModel.Admin" Width="1.5" PointX="11" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.DanhGiaSach" Width="1.5" PointX="9.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.GioHang" Width="1.5" PointX="5.75" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.HoaDon" Width="1.5" PointX="2.25" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.KhachHang" Width="1.5" PointX="12.875" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.LoaiSach" Width="1.5" PointX="0.5" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.NhaXuatBan" Width="1.5" PointX="0.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.TacGia" Width="1.5" PointX="4.125" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="NhaSachModel.TaiKhoan" Width="1.5" PointX="14.625" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="NhaSachModel.FK_ADMIN_TAIKHOAN" ManuallyRouted="false" />
+        <AssociationConnector Association="NhaSachModel.FK_DG_KH" ManuallyRouted="false" />
+        <AssociationConnector Association="NhaSachModel.FK_GH_HD" ManuallyRouted="false" />
+        <AssociationConnector Association="NhaSachModel.FK_GH_KH" ManuallyRouted="false" />
+        <AssociationConnector Association="NhaSachModel.FK_KH_TAIKHOAN" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="NhaSachModel.PhieuNhap" Width="1.5" PointX="2.25" PointY="4.25" />
+        <EntityTypeShape EntityType="NhaSachModel.V_SACH_BAN_CHAY" Width="1.5" PointX="10" PointY="3.625" />
+        <EntityTypeShape EntityType="NhaSachModel.V_SACH_SAP_HET" Width="1.5" PointX="8.5" PointY="3.375" />
+        <EntityTypeShape EntityType="NhaSachModel.V_DOANH_THU_THE_LOAI" Width="1.5" PointX="7.5" PointY="0.625" />
+        <EntityTypeShape EntityType="NhaSachModel.V_DON_HANG_MOI" Width="1.5" PointX="11.625" PointY="4.375" />
+        <EntityTypeShape EntityType="NhaSachModel.V_KHACH_HANG_VIP" Width="1.5" PointX="9.875" PointY="5.875" />
+        <EntityTypeShape EntityType="NhaSachModel.MV_BAO_CAO_NAM" Width="1.5" PointX="0.5" PointY="5.5" />
+        <EntityTypeShape EntityType="NhaSachModel.VOUCHER" Width="1.5" PointX="6.125" PointY="6" />
+        <EntityTypeShape EntityType="NhaSachModel.V_GIO_HANG_BO_QUEN" Width="1.5" PointX="13.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NhaSachModel.SanPham" Width="1.5" PointX="4" PointY="0.5" />
+        <AssociationConnector Association="NhaSachModel.FK_DG_SP" />
+        <AssociationConnector Association="NhaSachModel.FK_GH_SP" />
+        <AssociationConnector Association="NhaSachModel.FK_SP_LOAI" />
+        <AssociationConnector Association="NhaSachModel.FK_SP_NXB" />
+        <AssociationConnector Association="NhaSachModel.SYS_C008397" />
+        <AssociationConnector Association="NhaSachModel.FK_SP_TG" />
+        <EntityTypeShape EntityType="NhaSachModel.MV_KPI_TONG_QUAN" Width="1.5" PointX="14.75" PointY="3.75" />
+        <EntityTypeShape EntityType="NhaSachModel.V_SACH_BI_BOM_NHIEU" Width="1.5" PointX="5.875" PointY="3.75" />
+        <EntityTypeShape EntityType="NhaSachModel.V_SACH_TON_KHO_CHET" Width="1.5" PointX="15.125" PointY="6.125" />
+        <EntityTypeShape EntityType="NhaSachModel.V_TOP_TAC_GIA_DOANH_THU" Width="1.5" PointX="11.75" PointY="6.375" />
+        <EntityTypeShape EntityType="NhaSachModel.MV_KHACH_HANG_RFM" Width="1.5" PointX="8" PointY="5.875" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

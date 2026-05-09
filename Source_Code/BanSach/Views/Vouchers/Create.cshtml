@@ -1,0 +1,117 @@
+﻿@model BanSach.Models.VOUCHER
+
+@{
+    ViewBag.Title = "Thêm Voucher Mới";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<div class="container-fluid mt-4 mb-5">
+    <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+
+        <div class="card-header text-white" style="background: linear-gradient(135deg, #d32f2f, #f44336); padding: 20px;">
+            <h3 class="mb-0 font-weight-bold text-center"><i class="fas fa-ticket-alt"></i> TẠO VOUCHER GIẢM GIÁ MỚI</h3>
+        </div>
+
+        <div class="card-body" style="background-color: #fcfcfc; padding: 40px;">
+            @using (Html.BeginForm("Create", "Vouchers", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger alert alert-danger" })
+
+                    <div class="row">
+                        <div class="col-md-6 pr-md-4">
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-barcode text-danger"></i> Mã Voucher (Code): <span class="text-danger">*</span></label>
+                                @Html.EditorFor(model => model.MAVOUCHER, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "VD: TET2026, SIEUSALE...", style = "text-transform: uppercase; border: 2px solid #eee; border-radius: 8px;" } })
+                                @Html.ValidationMessageFor(model => model.MAVOUCHER, "", new { @class = "text-danger font-italic" })
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-percent text-danger"></i> Phần trăm giảm (%): <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.PHANTRAMGIAM, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "number", min = "1", max = "100", placeholder = "VD: 20", style = "border: 2px solid #eee; border-radius: 8px 0 0 8px;" } })
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="background-color: #ffebee; color: #d32f2f; border: 2px solid #eee; border-left: none; border-radius: 0 8px 8px 0; font-weight: bold;">%</span>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.PHANTRAMGIAM, "", new { @class = "text-danger font-italic" })
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-arrow-down text-danger"></i> Giảm tối đa (VNĐ):</label>
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.GIAMTOIDA, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "number", placeholder = "VD: 50000", style = "border: 2px solid #eee; border-radius: 8px 0 0 8px;" } })
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="background-color: #ffebee; color: #d32f2f; border: 2px solid #eee; border-left: none; border-radius: 0 8px 8px 0; font-weight: bold;">VNĐ</span>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.GIAMTOIDA, "", new { @class = "text-danger font-italic" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 pl-md-4">
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-shopping-cart text-danger"></i> Đơn tối thiểu áp dụng (VNĐ):</label>
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.DONTOITHIEU, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "number", placeholder = "VD: 200000", style = "border: 2px solid #eee; border-radius: 8px 0 0 8px;" } })
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="background-color: #ffebee; color: #d32f2f; border: 2px solid #eee; border-left: none; border-radius: 0 8px 8px 0; font-weight: bold;">VNĐ</span>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.DONTOITHIEU, "", new { @class = "text-danger font-italic" })
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-calendar-alt text-danger"></i> Hạn sử dụng: <span class="text-danger">*</span></label>
+                                @Html.EditorFor(model => model.HANSUDUNG, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "date", style = "border: 2px solid #eee; border-radius: 8px;" } })
+                                @Html.ValidationMessageFor(model => model.HANSUDUNG, "", new { @class = "text-danger font-italic" })
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold text-dark"><i class="fas fa-layer-group text-danger"></i> Số lượng phát hành:</label>
+                                @Html.EditorFor(model => model.SOLUONGCONLAI, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "number", min = "1", placeholder = "VD: 100", style = "border: 2px solid #eee; border-radius: 8px;" } })
+                                @Html.ValidationMessageFor(model => model.SOLUONGCONLAI, "", new { @class = "text-danger font-italic" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="mt-4 mb-4" style="border-color: #ffcdd2;" />
+
+                    <div class="form-group text-center mt-4">
+                        <button type="submit" class="btn btn-danger btn-lg px-5 py-3" style="border-radius: 50px; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4); transition: 0.3s;">
+                            <i class="fas fa-check-circle"></i> XÁC NHẬN TẠO MÃ
+                        </button>
+
+                        <a href="@Url.Action("Index")" class="btn btn-light btn-lg px-4 py-3 ml-3" style="border-radius: 50px; font-weight: bold; border: 2px solid #ddd; color: #555; transition: 0.3s;">
+                            <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng khi focus vào ô input */
+    .form-control:focus {
+        border-color: #f44336 !important;
+        box-shadow: 0 0 8px rgba(244, 67, 54, 0.3) !important;
+    }
+
+    /* Hiệu ứng hover nút bấm */
+    .btn-danger:hover {
+        background-color: #b71c1c !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(211, 47, 47, 0.6) !important;
+    }
+
+    .btn-light:hover {
+        background-color: #f1f1f1 !important;
+        border-color: #ccc !important;
+    }
+</style>

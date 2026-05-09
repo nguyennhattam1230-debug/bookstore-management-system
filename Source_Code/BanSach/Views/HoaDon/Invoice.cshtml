@@ -1,0 +1,265 @@
+﻿@model BanSach.Models.InvoiceDetail
+@using BanSach.Models
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_Layout_Cart.cshtml";
+
+    // Khởi tạo DB Context để lấy Role người dùng
+    NhaSachEntities db = new NhaSachEntities();
+    string role = "anonymous";
+    if (User.Identity.IsAuthenticated)
+    {
+        role = (from u in db.TaiKhoans
+                where u.Username == User.Identity.Name
+                select u.Role).FirstOrDefault();
+    }
+}
+
+<style>
+    .bill {
+        width: 100%;
+        margin-bottom: 150px; /* Đẩy khung lên để không bao giờ bị Footer đè */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .bill h2 {
+            text-align: center;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+    /* Khung thông tin khách hàng */
+    .customer-info {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .info-group {
+        width: 32%;
+        margin-bottom: 15px;
+    }
+
+        .info-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .info-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+
+        .info-group.full-width {
+            width: 100%;
+        }
+
+    /* Bảng sản phẩm */
+    .items {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+        padding: 12px;
+        text-align: center;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+
+    /* Nút hủy đơn */
+    .btn-cancel {
+        background-color: #d9534f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .btn-cancel:hover {
+            background-color: #c9302c;
+        }
+
+    .note {
+        font-size: 13px;
+        color: #777;
+        margin-top: 10px;
+        font-style: italic;
+    }
+</style>
+
+<div class="container bill">
+    <h2><i class="glyphicon glyphicon-list-alt"></i> CHI TIẾT ĐƠN HÀNG #@Model.MaDH</h2>
+
+    <div class="customer-info">
+        <div class="info-group">
+            <label>Họ tên người nhận:</label>
+            <input value="@Model.Ho_TenKH" disabled />
+        </div>
+        <div class="info-group">
+            <label>Điện thoại:</label>
+            <input value="@Model.SDTDatHang" disabled />
+        </div>
+        <div class="info-group">
+            <label>Email xác nhận:</label>
+            <div class="form-control" style="background-color: #eee; height: auto; min-height: 38px;">
+                @if (!string.IsNullOrEmpty(Model.EmailXacNhan))
+                {
+                    @Model.EmailXacNhan
+                }
+                else
+                {
+                    string emailHienThi = "";
+                    using (var dbtemp = new NhaSachEntities())
+                    {
+                        var kh = dbtemp.KhachHangs.Find(Model.MaKH);
+                        if (kh != null)
+                        {
+                            var tk = dbtemp.TaiKhoans.FirstOrDefault(t => t.Username == kh.UsernameKH);
+                            if (tk != null) { emailHienThi = tk.Email; }
+                        }
+                    }
+                    @emailHienThi
+                }
+            </div>
+        </div>
+
+        <div class="info-group full-width">
+            <label>Địa chỉ giao hàng:</label>
+            <input value="@Model.DiaChiNhanHang" disabled />
+        </div>
+
+        <div class="info-group">
+            <label>Ngày đặt hàng:</label>
+            <input value="@(Model.NgayLapHD.HasValue ? Model.NgayLapHD.Value.ToString("dd/MM/yyyy HH:mm") : "")" disabled />
+        </div>
+
+        <div class="info-group">
+            <label>Trạng thái đơn hàng:</label>
+            <input value="@Model.TrangThai" style="color: blue; font-weight: bold;" disabled />
+        </div>
+
+        <div class="info-group" style="display: flex; align-items: flex-end; justify-content: flex-end;">
+
+            @if (Model.TrangThai == "Chờ xử lý" || Model.TrangThai == "Đã nhận đơn")
+            {
+                if (role == "user")
+                {
+                    <form action="/HoaDon/Cancel" method="post" onsubmit="return confirm('Bạn có chắc muốn hủy đơn hàng này không?');">
+                        <input name="idDon" value="@Model.MaDH" type="hidden" />
+                        <input name="idKhach" value="@Model.MaKH" type="hidden" />
+                        <button class="btn-cancel" type="submit">
+                            <i class="glyphicon glyphicon-remove"></i> Hủy đơn hàng
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div style="color: #f0ad4e; font-weight: bold;">Đang chờ xử lý</div>
+                }
+            }
+            else if (Model.TrangThai == "Đã giao hàng")
+            {
+                <div style="color: green; font-weight: bold; font-size: 16px;">
+                    <i class="glyphicon glyphicon-ok-sign"></i> Giao hàng thành công
+                </div>
+            }
+            else
+            {
+                <div style="color: #f0ad4e; font-weight: bold;">
+                    <i class="glyphicon glyphicon-time"></i> Đơn hàng đang được xử lý
+                </div>
+            }
+
+        </div>
+
+        <div class="info-group full-width note">
+            <i class="glyphicon glyphicon-info-sign"></i> Lưu ý: Bạn chỉ có thể hủy đơn khi cửa hàng chưa tiến hành xử lý/đóng gói.
+        </div>
+    </div>
+
+    <div class="items">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th width="5%">STT</th>
+                    <th width="40%" style="text-align: left;">Tựa sách</th>
+                    <th width="15%">Số lượng</th>
+                    <th width="20%">Đơn giá</th>
+                    <th width="20%">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SachDaMua != null)
+                {
+                    foreach (var item in Model.SachDaMua)
+                    {
+                        <tr>
+                            <td>@item.STT</td>
+                            <td style="text-align: left; font-weight: bold;">@item.TenSach</td>
+                            <td>@item.SoLuong</td>
+                            <td>@item.DonGia.ToString("N0") đ</td>
+                            <td style="color:#d9534f; font-weight:bold;">@item.ThanhTien.ToString("N0") đ</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div style="background-color: #fcf8e3; border: 1px solid #faebcc; border-radius: 5px; padding: 20px; text-align: right; margin-bottom: 50px;">
+
+        <div style="margin-bottom: 10px; font-size: 16px; color: #333;">
+            <strong>Tổng tiền hàng:</strong>
+            @((Model.TongTien ?? 0).ToString("N0")) đ
+        </div>
+
+        <div style="margin-bottom: 10px; font-size: 16px; color: #333;">
+            <strong>Giảm giá (VIP + Voucher):</strong> -@Model.GiamGia %
+        </div>
+
+        <div style="margin-bottom: 10px; font-size: 16px; color: #333;">
+            <strong>Phí vận chuyển:</strong> 15.000 đ
+        </div>
+
+        @{
+            // Ép hệ thống tự tính giá ngay trên giao diện để chính xác tuyệt đối
+            double sumTienHang = Model.TongTien ?? 0;
+            double phanTramGiam = Model.GiamGia ?? 0;
+            double finalTotal = sumTienHang - (sumTienHang * phanTramGiam / 100) + 15000;
+        }
+
+        <div style="font-size: 26px !important; font-weight: bold !important; color: #d9534f !important; margin-top: 15px !important; border-top: 2px dashed #d9534f !important; padding-top: 15px !important; display: block !important; visibility: visible !important; opacity: 1 !important; line-height: normal !important; height: auto !important;">
+            Tổng thanh toán: @finalTotal.ToString("N0") đ
+        </div>
+
+    </div>
+</div>

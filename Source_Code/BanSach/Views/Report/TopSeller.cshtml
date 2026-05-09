@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BanSach.Models.BaoCaoSachBanChay>
+@{
+    ViewBag.Title = "Top Sách Bán Chạy";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">TOP SÁCH BÁN CHAY NHẤT</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr style="background-color: #f8f9fc;">
+                        <th>Mã Sách</th>
+                        <th>Tựa Sách</th>
+                        <th>Tác Giả</th>
+                        <th>Tổng Đã Bán</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MaSach</td>
+                                <td>@item.TuaSach</td>
+                                <td>@item.TacGia</td>
+                                <td style="color:green; font-weight:bold;">@string.Format("{0:N0}", item.TongSoLuongBan) cuốn</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

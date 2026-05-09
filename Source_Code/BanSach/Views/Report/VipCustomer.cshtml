@@ -1,0 +1,28 @@
+﻿@model IEnumerable<BanSach.Models.V_KHACH_HANG_VIP>
+@{ ViewBag.Title = "Khách Hàng VIP"; Layout = "~/Views/Shared/_Layout_Admin.cshtml"; }
+
+<h2 class="text-center text-primary" style="margin-top:20px;">🏆 TOP KHÁCH HÀNG VIP</h2>
+<hr />
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary text-white">
+        <tr>
+            <th>Họ Tên Khách</th>
+            <th>Số Điện Thoại</th>
+            <th>Số Đơn Đã Mua</th>
+            <th>Tổng Tiền Đã Chi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HOTENKH</td>
+                <td>@item.DIENTHOAI</td>
+                <td class="text-center">@item.SODONDAMUA</td>
+                <td class="text-right text-danger font-weight-bold">
+                    @string.Format("{0:N0} đ", item.TONGTIENDACHI)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

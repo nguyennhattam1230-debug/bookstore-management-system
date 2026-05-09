@@ -1,0 +1,50 @@
+﻿@model IEnumerable<BanSach.Models.MV_BAO_CAO_NAM>
+@{ ViewBag.Title = "Doanh Thu Năm"; Layout = "~/Views/Shared/_Layout_Admin.cshtml"; }
+
+<h2 class="text-center text-primary" style="margin-top:20px;">📅 BÁO CÁO DOANH THU THEO NĂM</h2>
+
+<div class="alert alert-info text-center">
+    <strong><i class="glyphicon glyphicon-info-sign"></i> Lưu ý:</strong>
+    Đây là dữ liệu từ <b>Materialized View</b>. Số liệu được lưu cứng và cần chạy lệnh Refresh để cập nhật.
+</div>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success text-center">
+        <i class="glyphicon glyphicon-ok"></i> @TempData["ThongBao"]
+    </div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger text-center">
+        <i class="glyphicon glyphicon-warning-sign"></i> @TempData["Loi"]
+    </div>
+}
+
+<div class="text-right" style="margin-bottom: 10px;">
+    <a href="@Url.Action("RefreshMView", "Report")" class="btn btn-success font-weight-bold">
+        <i class="glyphicon glyphicon-refresh"></i> Cập nhật số liệu mới nhất
+    </a>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="bg-primary text-white">
+        <tr>
+            <th class="text-center">Năm</th>
+            <th class="text-center">Tổng Số Đơn Hàng</th>
+            <th class="text-center">Tổng Doanh Thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center font-weight-bold" style="font-size:18px;">@item.NAM</td>
+                <td class="text-center">@item.TONGSODONHANG đơn</td>
+                <td class="text-right text-danger font-weight-bold" style="font-size:18px;">
+                    @string.Format("{0:N0} đ", item.TONGDOANHTHU)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

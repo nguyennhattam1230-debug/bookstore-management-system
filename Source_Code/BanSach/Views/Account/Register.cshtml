@@ -1,0 +1,105 @@
+﻿@model BanSach.Models.RegisterModel
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout_Account_Actions.cshtml";
+}
+
+<style>
+    .field-validation-error {
+        color: #dc3545;
+        font-size: 0.9em;
+        font-style: italic;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .input-validation-error {
+        border: 1px solid #dc3545 !important;
+    }
+</style>
+
+<div class="main">
+    <h2>Register</h2>
+
+    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <label>Username</label>
+        @Html.TextBoxFor(m => m.Username, new
+        {
+            @class = "form-control",
+            placeholder = "Username",
+            required = "required",
+            oninvalid = "this.setCustomValidity('Vui lòng nhập Username')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.Username)
+
+        <label>Password</label>
+        @Html.PasswordFor(m => m.Password, new
+        {
+            @class = "form-control",
+            placeholder = "Password (Ít nhất 6 ký tự)",
+            required = "required",
+            pattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{6,}$",
+            oninvalid = "this.setCustomValidity('Mật khẩu tối thiểu 6 ký tự, gồm chữ hoa, chữ thường và số.')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.Password)
+
+        <label>Confirm Password</label>
+        @Html.PasswordFor(m => m.ConfirmPassword, new
+        {
+            @class = "form-control",
+            placeholder = "Confirm Password",
+            required = "required",
+            oninvalid = "this.setCustomValidity('Vui lòng xác nhận mật khẩu')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.ConfirmPassword)
+
+        <label>Họ và Tên</label>
+        @Html.TextBoxFor(m => m.HoTen, new
+        {
+            @class = "form-control",
+            placeholder = "Nhập họ và tên thật",
+            required = "required",
+            oninvalid = "this.setCustomValidity('Vui lòng nhập họ tên đầy đủ')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.HoTen)
+
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email, new
+        {
+            @class = "form-control",
+            placeholder = "Email (@gmail.com...)",
+            type = "email",
+            required = "required",
+            oninvalid = "this.setCustomValidity('Vui lòng nhập đúng định dạng Email')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.Email)
+
+        <label>Số điện thoại</label>
+        @Html.TextBoxFor(m => m.DienThoai, new
+        {
+            @class = "form-control",
+            placeholder = "Nhập số điện thoại (10 chữ số)",
+            required = "required",
+            // Biểu thức Regex kiểm tra sơ bộ trên web: Bắt đầu bằng 0, có 10 số
+            pattern = "^0[0-9]{9}$",
+            oninvalid = "this.setCustomValidity('Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0')",
+            oninput = "setCustomValidity('')"
+        })
+        @Html.ValidationMessageFor(m => m.DienThoai)
+
+        <div class="form-btn" style="margin-top: 15px;">
+            <input type="button" value="Login" id="back" class="btn btn-primary" onclick="location.href='@Url.Action("Login", "Account")'" />
+            <input type="submit" value="Register" id="submit" class="btn btn-success" />
+        </div>
+    }
+</div>

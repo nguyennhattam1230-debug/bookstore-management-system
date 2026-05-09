@@ -1,0 +1,284 @@
+﻿@model BanSach.Models.ProceedPaymentModel
+@{
+    ViewBag.Title = "Hóa đơn đặt hàng";
+    Layout = "~/Views/Shared/_Layout_Home.cshtml";
+    double phiShip = 15000;
+}
+
+<div class="old-checkout-container">
+    <h2 class="old-title">HÓA ĐƠN ĐẶT HÀNG</h2>
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger" style="background-color: #ffe6e6; color: #d9534f; border: 1px solid #d43f3a; padding: 15px; border-radius: 4px; font-weight: bold; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <i class="fa fa-exclamation-triangle" style="font-size: 18px; margin-right: 5px;"></i> @TempData["Loi"]
+        </div>
+    }
+    <form action="/GioHang/DatHang" method="post">
+        @* Sửa lỗi CS0266: Ép kiểu decimal sang int để khớp ID trong Oracle *@
+        <input type="hidden" name="MaKH" value="@((int)Model.MaKH)" />
+
+        <div class="info-header-box">
+            <div class="store-brand">
+                <img src="https://cdn-icons-png.flaticon.com/512/3389/3389081.png" width="50" alt="Logo Nhà Sách" />
+                <h3>Nhà sách Tâm Đức</h3>
+            </div>
+
+            <div class="customer-inputs">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Họ tên người nhận:(<span class="red">*</span>)</label>
+                        <input type="text" name="Ho_TenKH" value="@Model.Ho_TenKH" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Điện thoại:(<span class="red">*</span>)</label>
+                        <input type="text" name="SDTDatHang" value="@Model.SDTDatHang" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Email:(<span class="red">*</span>)</label>
+                        <input type="email" name="EmailXacNhan" value="@Model.EmailXacNhan" required />
+                    </div>
+                    <div class="time-display">
+                        Thời gian đặt: <span class="red">@DateTime.Now.ToString("dd-MM-yyyy HH:mm")</span>
+                    </div>
+                </div>
+
+                <div class="input-row address-row">
+                    <div class="input-group full-width">
+                        <label>Địa chỉ nhận hàng:(<span class="red">*</span>)</label>
+                        <input type="text" name="DiaChiNhanHang" value="@Model.DiaChiNhanHang" required />
+                    </div>
+                    <div class="action-buttons">
+                        @* Nút Quay lại mua sắm *@
+                        <a href="@Url.Action("Index", "Home")" class="btn-continue">
+                            <i class="fa fa-shopping-cart"></i> Tiếp tục mua sắm
+                        </a>
+                        @* Nút Xác nhận *@
+                        <button type="submit" class="btn-submit" onclick="return confirm('Xác nhận đặt hàng?');">
+                            <i class="fa fa-check"></i> Xác nhận đặt hàng
+                        </button>
+                    </div>
+                </div>
+                <div class="note-required">(*) Phải điền vào các trường này</div>
+            </div>
+        </div>
+
+        <table class="old-product-table">
+            <thead>
+                <tr>
+                    <th width="5%">STT</th>
+                    <th width="45%">Tựa sách</th>
+                    <th width="10%">Số lượng</th>
+                    <th width="20%">Đơn giá (đ)</th>
+                    <th width="20%">Thành tiền (đ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SachDaMua != null)
+                {
+                    foreach (var item in Model.SachDaMua)
+                    {
+                        <tr>
+                            <td>@item.STT</td>
+                            <td class="text-left">@item.TenSach</td>
+                            <td>@item.SoLuong</td>
+                            <td>@item.DonGia.ToString("N0")</td>
+                            <td class="bold">@item.ThanhTien.ToString("N0")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+        @* Phần tổng kết tiền phía dưới bảng *@
+        <div class="old-summary-box">
+            <div class="summary-item">Giảm giá: <span class="val">@Model.GiamGia%</span></div>
+            <div class="summary-item">Tạm tính: <span class="val">@((Model.TongTien ?? 0).ToString("N0"))đ</span></div>
+            <div class="summary-item">Phí giao hàng: <span class="val">@phiShip.ToString("N0")đ</span></div>
+            <div class="summary-total">Tổng thanh toán: <span class="red">@((Model.TongThanhToan ?? 0).ToString("N0")) đồng</span></div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .old-checkout-container {
+        max-width: 1150px;
+        margin: 20px auto;
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 15px;
+        font-family: Arial, sans-serif;
+    }
+
+    .old-title {
+        text-align: center;
+        color: #333;
+        border-bottom: 2px solid red;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .info-header-box {
+        background: #fdfdf0;
+        padding: 20px;
+        display: flex;
+        gap: 20px;
+        border: 1px solid #eee;
+    }
+
+    .store-brand {
+        width: 180px;
+        text-align: center;
+        border-right: 1px solid #ddd;
+    }
+
+    .customer-inputs {
+        flex: 1;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        align-items: flex-end;
+    }
+
+    .input-group {
+        flex: 1;
+    }
+
+        .input-group.full-width {
+            flex: 2;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+    .red {
+        color: red;
+        font-weight: bold;
+    }
+
+    .time-display {
+        font-size: 13px;
+        min-width: 180px;
+        text-align: right;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-continue {
+        background-color: #00aced;
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .btn-submit {
+        background-color: #008000;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .note-required {
+        font-size: 11px;
+        color: #666;
+        font-style: italic;
+    }
+
+    .old-product-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #f0f7ff;
+    }
+
+        .old-product-table th {
+            color: red;
+            border-bottom: 2px solid #ccc;
+            padding: 12px;
+            background-color: #e6f2ff;
+        }
+
+        .old-product-table td {
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+    .text-left {
+        text-align: left !important;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .old-summary-box {
+        background: #fdfdf0;
+        padding: 20px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border: 1px solid #ddd;
+    }
+
+    .summary-item {
+        font-weight: bold;
+        color: #444;
+    }
+
+    .summary-total {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .info-header-box, .input-row, .old-summary-box {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .store-brand {
+            border-right: none;
+            border-bottom: 1px solid #ddd;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+        .action-buttons {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .action-buttons button, .action-buttons a {
+                flex: 1;
+                text-align: center;
+            }
+    }
+</style>

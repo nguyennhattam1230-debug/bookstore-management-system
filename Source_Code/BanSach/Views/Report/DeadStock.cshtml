@@ -1,0 +1,63 @@
+﻿@model IEnumerable<BanSach.Models.V_SACH_TON_KHO_CHET>
+
+@{
+    ViewBag.Title = "Cảnh Báo Tồn Kho Chết";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<div class="card shadow mb-4" style="margin-top: 20px; border-top: 4px solid #e74a3b; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <div class="card-header py-3" style="background-color: #f8f9fc; border-bottom: 1px solid #eee; padding: 15px 20px;">
+        <h5 class="m-0 font-weight-bold" style="color: #e74a3b; font-weight: bold; margin: 0;">
+            <i class="fas fa-exclamation-triangle"></i> DANH SÁCH "TỒN KHO CHẾT" (Sách > 6 tháng không phát sinh giao dịch)
+        </h5>
+        <p style="margin-top: 5px; font-size: 13px; color: #858796; margin-bottom: 0;">
+            * Đề xuất: Đưa các đầu sách này vào danh mục Flash Sale xả kho để thu hồi vốn.
+        </p>
+    </div>
+
+    <div class="card-body" style="padding: 20px;">
+        <table class="table table-bordered table-hover">
+            <thead style="background-color: #ffeaea; color: #e74a3b;">
+                <tr>
+                    <th style="text-align: center;">Mã Sách</th>
+                    <th>Tên Sách</th>
+                    <th style="text-align: center;">Tồn Kho</th>
+                    <th style="text-align: right;">Đơn Giá</th>
+                    <th style="text-align: right;">Tổng Vốn Tồn Đọng</th>
+                    <th style="text-align: center;">Ngày Bán Cuối</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="text-align: center; font-weight: bold; color: #858796;">#@item.MASACH</td>
+                            <td style="font-weight: bold;">@item.TUASACH</td>
+                            <td style="text-align: center;">
+                                <span class="badge" style="background-color: #f6c23e; color: #fff; padding: 5px 10px; font-size: 13px;">@item.TONKHOHIENTAI cuốn</span>
+                            </td>
+                            <td style="text-align: right;">@string.Format("{0:N0} đ", item.DONGIA)</td>
+                            <td style="text-align: right; font-weight: bold; color: #e74a3b; font-size: 16px;">
+                                @string.Format("{0:N0} đ", item.TONGVONTONDONG)
+                            </td>
+                            <td style="text-align: center; color: #858796;">
+                                @(item.NGAYBANCUOICUNG.HasValue ? Convert.ToDateTime(item.NGAYBANCUOICUNG).ToString("dd/MM/yyyy") : "Chưa từng bán được")
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center" style="padding: 30px; font-style: italic; color: #1cc88a; font-weight: bold;">
+                            <i class="fas fa-check-circle" style="font-size: 24px; margin-bottom: 10px; display: block;"></i>
+                            Tuyệt vời! Hiện tại kho không có đầu sách nào bị kẹt vốn.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

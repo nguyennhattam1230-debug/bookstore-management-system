@@ -1,0 +1,32 @@
+﻿@model IEnumerable<BanSach.Models.V_DON_HANG_MOI>
+@{ ViewBag.Title = "Đơn Hàng Mới"; Layout = "~/Views/Shared/_Layout_Admin.cshtml"; }
+
+<h2 class="text-center text-danger" style="margin-top:20px;">🔥 ĐƠN HÀNG MỚI NHẤT</h2>
+<div class="alert alert-warning">Danh sách các đơn hàng vừa được đặt gần đây.</div>
+<table class="table table-bordered">
+    <thead class="bg-danger text-white">
+        <tr>
+            <th>Mã HĐ</th>
+            <th>Khách Hàng</th>
+            <th>Ngày Đặt</th>
+            <th>Tổng Tiền</th>
+            <th>Hành Động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="font-weight-bold text-primary">
+                    HD@(item.NGAYLAPHD != null ? Convert.ToDateTime(item.NGAYLAPHD).ToString("yyMMdd") : "000000")-@item.MAHD.ToString().PadLeft(4, '0')
+                </td>
+                <td>@item.HOTENKH</td>
+                <td>@(item.NGAYLAPHD != null ? Convert.ToDateTime(item.NGAYLAPHD).ToString("dd/MM/yyyy HH:mm") : "")</td>
+                <td style="color:red; font-weight:bold;">@string.Format("{0:N0} đ", item.TONGTIEN)</td>
+                <td>
+                    <a href="@Url.Action("Details", "HoaDon", new { id = item.MAHD })" class="btn btn-info btn-sm shadow-sm">Xem chi tiết</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

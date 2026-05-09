@@ -1,0 +1,215 @@
+﻿@using BanSach.Models;
+@model IEnumerable<BanSach.Models.GioHang>
+
+@{
+    double tongTienHang = 0;
+    int tongSoLuong = 0;
+    int tongSanPham = 0;
+    double giamGia = 0;
+
+    if (Model != null)
+    {
+        tongSanPham = Model.Count();
+        foreach (var item in Model)
+        {
+            tongTienHang += (double)item.ThanhTien;
+            tongSoLuong += (int)item.SoLuong;
+        }
+    }
+
+    if (ViewBag.GiamGia != null)
+    {
+        giamGia = (double)ViewBag.GiamGia;
+    }
+
+    double tongThanhToan = tongTienHang - (tongTienHang * (giamGia / 100));
+
+    // --- SỬA LỖI TẠI ĐÂY ---
+    int maKH = 0;
+    if (Request.IsAuthenticated)
+    {
+        using (NhaSachEntities db = new NhaSachEntities())
+        {
+            var khach = db.KhachHangs.FirstOrDefault(k => k.UsernameKH == User.Identity.Name);
+            if (khach != null)
+            {
+                // Thêm (int) để ép kiểu decimal của Oracle sang int
+                maKH = (int)khach.MaKH;
+            }
+        }
+    }
+}
+
+<div class="invoice-box">
+    <div class="invoice-header">HÓA ĐƠN XEM TRƯỚC</div>
+
+    <div class="invoice-content">
+        <div class="row-info">
+            <span class="text-gray">Tổng sản phẩm:</span>
+            <span class="text-bold">@tongSanPham</span>
+        </div>
+        <div class="row-info">
+            <span class="text-gray">Tổng số lượng sách:</span>
+            <span class="text-bold">@tongSoLuong</span>
+        </div>
+        <div class="divider"></div>
+        <div class="row-info">
+            <span class="text-gray">Tạm tính:</span>
+            <span class="money-normal">@tongTienHang.ToString("N0") đ</span>
+        </div>
+
+        @if (giamGia > 0)
+        {
+            <div class="row-info">
+                <span class="text-green">Khuyến mãi:</span>
+                <span class="text-green">-@giamGia%</span>
+            </div>
+        }
+
+        <div class="divider"></div>
+
+        <div class="total-section">
+            <span class="total-label">TỔNG TIỀN:</span>
+            <span class="total-money">@tongThanhToan.ToString("N0") đ</span>
+        </div>
+        <p class="vat">(Đã bao gồm VAT)</p>
+    </div>
+
+    <div class="invoice-actions">
+        <button onclick="location.href='@Url.Action("ThanhToan", "GioHang")?kh=@maKH'" class="btn-checkout">
+            THANH TOÁN NGAY <i class="fa fa-arrow-right"></i>
+        </button>
+
+        <button onclick="location.href='@Url.Action("Index", "Home")'" class="btn-continue">
+            <i class="fa fa-cart-plus"></i> Tiếp tục mua sắm
+        </button>
+    </div>
+</div>
+
+<style>
+    .invoice-box {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid #f0f0f0;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .invoice-header {
+        background: linear-gradient(135deg, #333, #555);
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .invoice-content {
+        padding: 20px;
+    }
+
+    .row-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+
+    .text-gray {
+        color: #666;
+    }
+
+    .text-bold {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .text-green {
+        color: #27ae60;
+        font-weight: bold;
+    }
+
+    .money-normal {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .divider {
+        height: 1px;
+        background: #eee;
+        margin: 15px 0;
+    }
+
+    .total-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 5px;
+    }
+
+    .total-label {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .total-money {
+        font-size: 24px;
+        font-weight: 800;
+        color: #ff4c4c;
+    }
+
+    .vat {
+        font-size: 12px;
+        color: #aaa;
+        text-align: right;
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    .invoice-actions {
+        padding: 0 20px 25px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-checkout {
+        background: linear-gradient(to right, #ff416c, #ff4b2b);
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s;
+        box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
+    }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 75, 43, 0.4);
+        }
+
+    .btn-continue {
+        background: white;
+        color: #555;
+        border: 1px solid #ddd;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.2s;
+    }
+
+        .btn-continue:hover {
+            background: #f9f9f9;
+            color: #333;
+            border-color: #bbb;
+        }
+</style>

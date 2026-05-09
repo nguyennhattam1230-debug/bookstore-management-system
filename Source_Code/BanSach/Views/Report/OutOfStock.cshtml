@@ -1,0 +1,40 @@
+﻿@model IEnumerable<BanSach.Models.BaoCaoTonKho>
+@{
+    ViewBag.Title = "Cảnh Báo Kho";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-danger">CẢNH BÁO: SÁCH SẮP HẾT HÀNG (< 10)</h6>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Tựa Sách</th>
+                    <th>Tồn Kho</th>
+                    <th>Giá Bán</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            @* [ĐÃ SỬA] Đổi TUASACH thành TuaSach, TONKHO thành TonKho... *@
+                            <td>@item.TuaSach</td>
+                            <td style="color:red; font-weight:bold;">@item.TonKho</td>
+                            <td>@string.Format("{0:N0} đ", item.DonGia)</td>
+                            <td>
+                                <a href="/SanPhams/Edit/@item.MaSach" class="btn btn-warning btn-sm">Nhập thêm hàng</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

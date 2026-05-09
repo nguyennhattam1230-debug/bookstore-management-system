@@ -1,0 +1,200 @@
+﻿@model BanSach.Models.ProfileModel
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_Layout_Home.cshtml";
+}
+
+<div class="main">
+    <div class="avatar">
+        <img src="@Url.Content(Model.avatar ?? "~/images/avatar_icon.png")" alt="Avatar" />
+
+        <label class="username-label">@Model.username</label>
+
+        <div class="vip-badge" style="text-align: center; margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 20px; width: 90%;">
+            <p style="margin-bottom: 5px; color: #555; font-weight: bold; font-size: 14px;">Điểm tích lũy:</p>
+            <h3 style="margin: 0 0 10px 0; color: #28a745; font-weight: bold;">
+                @(Model.DiemTichLuy ?? 0) <span style="font-size: 14px; color: #888;">điểm</span>
+            </h3>
+
+            <div>
+                @if (Model.HangThanhVien == "Kim Cương")
+                {
+                    <span style="background-color: #00bcd4; color: white; padding: 6px 15px; font-size: 13px; border-radius: 20px; display: inline-block; font-weight: bold; box-shadow: 0 4px 6px rgba(0,188,212,0.3);">💎 Kim Cương</span>
+                }
+                else if (Model.HangThanhVien == "Vàng")
+                {
+                    <span style="background-color: #ffc107; color: black; padding: 6px 15px; font-size: 13px; border-radius: 20px; display: inline-block; font-weight: bold; box-shadow: 0 4px 6px rgba(255,193,7,0.3);">👑 Hạng Vàng</span>
+                }
+                else if (Model.HangThanhVien == "Bạc")
+                {
+                    <span style="background-color: #9e9e9e; color: white; padding: 6px 15px; font-size: 13px; border-radius: 20px; display: inline-block; font-weight: bold; box-shadow: 0 4px 6px rgba(158,158,158,0.3);">🥈 Hạng Bạc</span>
+                }
+                else
+                {
+                    <span style="background-color: #e9ecef; color: #495057; border: 1px solid #ced4da; padding: 6px 15px; font-size: 13px; border-radius: 20px; display: inline-block; font-weight: bold;">Hạng Đồng</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="account-info">
+        <h3 style="margin-top:0; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">HỒ SƠ CỦA TÔI</h3>
+
+        <div class="info-row">
+            <label>Họ tên:</label>
+            <span>@(string.IsNullOrEmpty(Model.HoTen) ? "Chưa cập nhật" : Model.HoTen)</span>
+        </div>
+
+        <div class="info-row">
+            <label>Email:</label>
+            <span>@Model.Email</span>
+        </div>
+
+        <div class="info-row">
+            <label>Số điện thoại:</label>
+            <span>@(string.IsNullOrEmpty(Model.SDT) ? "Chưa cập nhật" : Model.SDT)</span>
+        </div>
+
+        <div class="info-row">
+            <label>Địa chỉ:</label>
+            <span>@(string.IsNullOrEmpty(Model.DiaChi) ? "Chưa cập nhật" : Model.DiaChi)</span>
+        </div>
+
+        <div class="info-row">
+            <label>Giới tính:</label>
+            @if (Model.GioiTinh == "M")
+            {<span>Nam</span> }
+            else if (Model.GioiTinh == "F")
+            { <span>Nữ</span> }
+            else
+            { <span>Khác</span>}
+        </div>
+
+        <div class="info-row">
+            <label>Sinh nhật:</label>
+            @if (Model.SinhNhat.HasValue)
+            {
+                <span>@Model.SinhNhat.Value.ToString("dd/MM/yyyy")</span>
+            }
+            else
+            {
+                <span style="color:#999; font-style:italic;">Chưa cập nhật</span>
+            }
+        </div>
+
+        <div class="action-buttons">
+            <a href="@Url.Action("ChangePassword", "Account", new { username = Model.username })" class="btn-profile">
+                <i class="glyphicon glyphicon-cog"></i> Đổi mật khẩu
+            </a>
+            <a href="@Url.Action("Edit", "Account", new { username = Model.username })" class="btn-profile btn-edit">
+                <i class="glyphicon glyphicon-edit"></i> Sửa thông tin
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .main {
+        margin: 50px auto;
+        width: 80%;
+        max-width: 900px;
+        background-color: #fff;
+        display: flex;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #e1e1e1;
+    }
+
+    /* Cột bên trái: Avatar */
+    .avatar {
+        width: 35%; /* Đã nới rộng ra một chút để chứa huy hiệu đẹp hơn */
+        background-color: #f9f9f9;
+        padding: 40px 20px;
+        text-align: center;
+        border-right: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .avatar img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+    .username-label {
+        color: #333;
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 10px;
+        word-break: break-word;
+    }
+
+    /* Cột bên phải: Thông tin */
+    .account-info {
+        width: 65%;
+        padding: 40px 50px;
+    }
+
+    .info-row {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: baseline;
+        font-size: 16px;
+    }
+
+        .info-row label {
+            width: 140px;
+            font-weight: bold;
+            color: #555;
+            flex-shrink: 0;
+        }
+
+        .info-row span {
+            color: #333;
+        }
+
+    /* Nút bấm */
+    .action-buttons {
+        margin-top: 40px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-profile {
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid #333;
+        color: #333;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-profile:hover {
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .btn-edit {
+        background-color: #333;
+        color: #fff;
+        border-color: #333;
+    }
+
+        .btn-edit:hover {
+            background-color: #555;
+            border-color: #555;
+        }
+</style>

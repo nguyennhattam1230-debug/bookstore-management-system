@@ -1,0 +1,1434 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="NhaSachModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="18.0" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ADMIN">
+          <Key>
+            <PropertyRef Name="MAAD" />
+          </Key>
+          <Property Name="MAAD" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HOAD" Type="nvarchar2" MaxLength="10" />
+          <Property Name="TENAD" Type="nvarchar2" MaxLength="30" />
+          <Property Name="USERNAMEAD" Type="varchar2" MaxLength="50" />
+          <Property Name="GIOITINH" Type="char" MaxLength="1" />
+          <Property Name="DIACHI" Type="nvarchar2" MaxLength="100" />
+          <Property Name="ANHDAIDIEN" Type="varchar2" MaxLength="50" />
+          <Property Name="DIENTHOAI" Type="varchar2" MaxLength="10" />
+          <Property Name="NGAYSINH" Type="date" />
+        </EntityType>
+        <EntityType Name="DANHGIASACH">
+          <Key>
+            <PropertyRef Name="MASACH" />
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="NOIDUNGDANHGIA" Type="nvarchar2" MaxLength="200" />
+          <Property Name="THOIGIANDANG" Type="date" />
+          <Property Name="DIEMSAO" Type="number" Precision="5" Scale="0" />
+        </EntityType>
+        <EntityType Name="GIOHANG">
+          <Key>
+            <PropertyRef Name="MAGH" />
+          </Key>
+          <Property Name="MAGH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" />
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" />
+          <Property Name="SOLUONG" Type="number" Precision="38" Scale="0" />
+          <Property Name="THOIGIAN" Type="date" />
+          <Property Name="THANHTIEN" Type="number" Precision="18" Scale="2" />
+          <Property Name="MADH" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="HOADON">
+          <Key>
+            <PropertyRef Name="MAHD" />
+          </Key>
+          <Property Name="MAHD" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" />
+          <Property Name="NGAYLAPHD" Type="date" />
+          <Property Name="TONGTIEN" Type="number" Precision="18" Scale="2" />
+          <Property Name="TENKHACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="SDTDATHANG" Type="char" MaxLength="10" />
+          <Property Name="EMAILXACNHAN" Type="varchar2" MaxLength="50" />
+          <Property Name="DIACHINHANHANG" Type="nvarchar2" MaxLength="255" />
+          <Property Name="GIAMGIA" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGTHANHTOAN" Type="number" Precision="18" Scale="2" />
+          <Property Name="TRANGTHAI" Type="nvarchar2" MaxLength="50" />
+          <Property Name="NGAYNHANHANG" Type="date" />
+        </EntityType>
+        <EntityType Name="KHACHHANG">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HOKH" Type="nvarchar2" MaxLength="20" />
+          <Property Name="TENKH" Type="nvarchar2" MaxLength="30" />
+          <Property Name="USERNAMEKH" Type="varchar2" MaxLength="50" />
+          <Property Name="GIOITINH" Type="char" MaxLength="1" />
+          <Property Name="DIACHI" Type="nvarchar2" MaxLength="100" />
+          <Property Name="ANHDAIDIEN" Type="varchar2" MaxLength="50" />
+          <Property Name="DIENTHOAI" Type="varchar2" MaxLength="10" />
+          <Property Name="NGAYSINH" Type="date" />
+          <Property Name="GIAMGIA" Type="number" Precision="38" Scale="0" />
+          <Property Name="SOLANHUYDON" Type="number" Precision="38" Scale="0" />
+          <Property Name="DIEMTICHLUY" Type="number" Precision="38" Scale="0" />
+          <Property Name="HANGTHANHVIEN" Type="nvarchar2" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="LOAISACH">
+          <Key>
+            <PropertyRef Name="MALOAI" />
+          </Key>
+          <Property Name="MALOAI" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="TENLOAI" Type="nvarchar2" MaxLength="50" Nullable="false" />
+          <Property Name="GHICHU" Type="nvarchar2" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="MV_BAO_CAO_NAM">
+          <Key>
+            <PropertyRef Name="NAM" />
+          </Key>
+          <Property Name="NAM" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="TONGSODONHANG" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHU" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="MV_KPI_TONG_QUAN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="TONGKHACHHANG" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGDAUSACHCONBAN" Type="number" Precision="38" Scale="0" />
+          <Property Name="DONHANGCHOXULY" Type="number" Precision="38" Scale="0" />
+          <Property Name="DOANHTHUHOMNAY" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="MV_KHACH_HANG_RFM">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="HOTEN" Type="nvarchar2" MaxLength="51" />
+          <Property Name="SONGAYCHUAMUA" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGSODON" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGCHITIEU" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="NHAXUATBAN">
+          <Key>
+            <PropertyRef Name="MANXB" />
+          </Key>
+          <Property Name="MANXB" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TENNXB" Type="nvarchar2" MaxLength="50" />
+          <Property Name="DIACHI" Type="nvarchar2" MaxLength="100" />
+          <Property Name="SDT" Type="char" MaxLength="11" />
+          <Property Name="FAX" Type="char" MaxLength="11" />
+          <Property Name="EMAIL" Type="varchar2" MaxLength="50" />
+          <Property Name="WEBSITE" Type="varchar2" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PHIEUNHAP">
+          <Key>
+            <PropertyRef Name="MAPN" />
+          </Key>
+          <Property Name="MAPN" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="NGAYNHAP" Type="date" />
+          <Property Name="SOLUONG" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="DONGIA" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="SANPHAM">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="TACGIA" Type="number" Precision="38" Scale="0" />
+          <Property Name="NHAXUATBAN" Type="number" Precision="38" Scale="0" />
+          <Property Name="NGAYXUATBAN" Type="date" />
+          <Property Name="THELOAI" Type="varchar2" MaxLength="50" />
+          <Property Name="SOLUONG" Type="number" Precision="38" Scale="0" />
+          <Property Name="DONGIA" Type="number" Precision="18" Scale="2" />
+          <Property Name="ANHMINHHOA" Type="varchar2" MaxLength="60" />
+          <Property Name="TONGDIEMSAO" Type="number" Precision="10" Scale="0" />
+          <Property Name="SOLUOTDANHGIA" Type="number" Precision="10" Scale="0" />
+          <Property Name="DIEMTRUNGBINH" Type="number" Precision="5" Scale="2" />
+          <Property Name="TRANGTHAIKHO" Type="nvarchar2" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TACGIA">
+          <Key>
+            <PropertyRef Name="MATACGIA" />
+          </Key>
+          <Property Name="MATACGIA" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TENTACGIA" Type="nvarchar2" MaxLength="50" />
+          <Property Name="NGAYSINH" Type="date" />
+          <Property Name="QUOCTICH" Type="nvarchar2" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="TAIKHOAN">
+          <Key>
+            <PropertyRef Name="USERNAME" />
+          </Key>
+          <Property Name="USERNAME" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="100" />
+          <Property Name="ROLE" Type="varchar2" MaxLength="10" />
+          <Property Name="EMAIL" Type="varchar2" MaxLength="50" />
+          <Property Name="LATEST_LOGIN" Type="date" />
+          <Property Name="BLOCK" Type="number" Precision="1" Scale="0" />
+        </EntityType>
+        <EntityType Name="VOUCHER">
+          <Key>
+            <PropertyRef Name="MAVOUCHER" />
+          </Key>
+          <Property Name="MAVOUCHER" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="PHANTRAMGIAM" Type="number" Precision="38" Scale="0" />
+          <Property Name="GIAMTOIDA" Type="number" Precision="38" Scale="0" />
+          <Property Name="DONTOITHIEU" Type="number" Precision="38" Scale="0" />
+          <Property Name="HANSUDUNG" Type="date" />
+          <Property Name="SOLUONGCONLAI" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'NHASACH.V_DOANH_THU_TUAN' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="V_DOANH_THU_TUAN">
+          <Property Name="TUANNAM" Type="varchar2" MaxLength="16" />
+          <Property Name="NAM" Type="number" Precision="38" Scale="0" />
+          <Property Name="TUAN" Type="number" Precision="38" Scale="0" />
+          <Property Name="SODONHANG" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHU" Type="number" Precision="38" Scale="0" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'NHASACH.V_DOANH_THU_THANG' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="V_DOANH_THU_THANG">
+          <Property Name="THANGNAM" Type="varchar2" MaxLength="7" />
+          <Property Name="THANG" Type="number" Precision="38" Scale="0" />
+          <Property Name="NAM" Type="number" Precision="38" Scale="0" />
+          <Property Name="SODONHANG" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHU" Type="number" Precision="38" Scale="0" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_DOANH_THU_THE_LOAI' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_DOANH_THU_THE_LOAI">
+          <Key>
+            <PropertyRef Name="TENLOAI" />
+          </Key>
+          <Property Name="TENLOAI" Type="nvarchar2" MaxLength="50" Nullable="false" />
+          <Property Name="SODAUSACH" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGTONKHO" Type="number" Precision="38" Scale="0" />
+          <Property Name="DABAN" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_DON_HANG_MOI' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_DON_HANG_MOI">
+          <Key>
+            <PropertyRef Name="MAHD" />
+          </Key>
+          <Property Name="MAHD" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HOTENKH" Type="nvarchar2" MaxLength="51" />
+          <Property Name="NGAYLAPHD" Type="date" />
+          <Property Name="TONGTIEN" Type="number" Precision="18" Scale="2" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_GIO_HANG_BO_QUEN' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_GIO_HANG_BO_QUEN">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HOTEN" Type="nvarchar2" MaxLength="51" />
+          <Property Name="DIENTHOAI" Type="varchar2" MaxLength="10" />
+          <Property Name="EMAIL" Type="varchar2" MaxLength="50" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="SOLUONG" Type="number" Precision="38" Scale="0" />
+          <Property Name="THOIGIANBOVAOGIO" Type="date" />
+          <Property Name="SOGIODATROIQUA" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_KHACH_HANG_VIP' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_KHACH_HANG_VIP">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HOTENKH" Type="nvarchar2" MaxLength="51" />
+          <Property Name="DIENTHOAI" Type="varchar2" MaxLength="10" />
+          <Property Name="SODONDAMUA" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGTIENDACHI" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_SACH_BAN_CHAY' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_SACH_BAN_CHAY">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="TACGIA" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGSOLUONGBAN" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_SACH_BI_BOM_NHIEU' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_SACH_BI_BOM_NHIEU">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="SOLANDUAVAODON" Type="number" Precision="38" Scale="0" />
+          <Property Name="SOLANBIHUY" Type="number" Precision="38" Scale="0" />
+          <Property Name="TILEHUYPHANTRAM" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_SACH_SAP_HET' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_SACH_SAP_HET">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="TONKHO" Type="number" Precision="38" Scale="0" />
+          <Property Name="DONGIA" Type="number" Precision="18" Scale="2" />
+          <Property Name="NHAXUATBAN" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_SACH_TON_KHO_CHET' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_SACH_TON_KHO_CHET">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUASACH" Type="nvarchar2" MaxLength="100" />
+          <Property Name="TONKHOHIENTAI" Type="number" Precision="38" Scale="0" />
+          <Property Name="DONGIA" Type="number" Precision="18" Scale="2" />
+          <Property Name="TONGVONTONDONG" Type="number" Precision="38" Scale="0" />
+          <Property Name="NGAYBANCUOICUNG" Type="date" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'NHASACH.V_TOP_TAC_GIA_DOANH_THU' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="V_TOP_TAC_GIA_DOANH_THU">
+          <Key>
+            <PropertyRef Name="MATACGIA" />
+          </Key>
+          <Property Name="MATACGIA" Type="number" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TENTACGIA" Type="nvarchar2" MaxLength="50" />
+          <Property Name="SODAUSACHDANGBAN" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGSACHDABAN" Type="number" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHUMANGLAI" Type="number" Precision="38" Scale="0" />
+        </EntityType>
+        <Association Name="FK_ADMIN_TAIKHOAN">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="ADMIN" Type="Self.ADMIN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="USERNAME" />
+            </Principal>
+            <Dependent Role="ADMIN">
+              <PropertyRef Name="USERNAMEAD" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DG_KH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+          <End Role="DANHGIASACH" Type="Self.DANHGIASACH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="DANHGIASACH">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DG_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="1" />
+          <End Role="DANHGIASACH" Type="Self.DANHGIASACH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASACH" />
+            </Principal>
+            <Dependent Role="DANHGIASACH">
+              <PropertyRef Name="MASACH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_HD">
+          <End Role="HOADON" Type="Self.HOADON" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HOADON">
+              <PropertyRef Name="MAHD" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MADH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_KH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASACH" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MASACH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KH_TAIKHOAN">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="USERNAME" />
+            </Principal>
+            <Dependent Role="KHACHHANG">
+              <PropertyRef Name="USERNAMEKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_LOAI">
+          <End Role="LOAISACH" Type="Self.LOAISACH" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOAISACH">
+              <PropertyRef Name="MALOAI" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="THELOAI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_NXB">
+          <End Role="NHAXUATBAN" Type="Self.NHAXUATBAN" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHAXUATBAN">
+              <PropertyRef Name="MANXB" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="NHAXUATBAN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TG">
+          <End Role="TACGIA" Type="Self.TACGIA" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TACGIA">
+              <PropertyRef Name="MATACGIA" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="TACGIA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SYS_C008397">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="1" />
+          <End Role="PHIEUNHAP" Type="Self.PHIEUNHAP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASACH" />
+            </Principal>
+            <Dependent Role="PHIEUNHAP">
+              <PropertyRef Name="MASACH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="SP_AP_DUNG_VOUCHER" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="NHASACH">
+          <Parameter Name="P_MAHD" Type="number" Mode="In" />
+          <Parameter Name="P_MAVOUCHER" Type="varchar2" Mode="In" />
+          <Parameter Name="P_MESSAGE" Type="nvarchar2" Mode="Out" />
+        </Function>
+        <Function Name="SP_GOI_Y_CA_NHAN_HOA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="NHASACH">
+          <Parameter Name="P_MAKH" Type="number" Mode="In" />
+        </Function>
+        <Function Name="SP_GOI_Y_MUA_KEM" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="NHASACH">
+          <Parameter Name="P_MASACH" Type="number" Mode="In" />
+        </Function>
+        <EntityContainer Name="NhaSachModelStoreContainer">
+          <EntitySet Name="ADMIN" EntityType="Self.ADMIN" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="DANHGIASACH" EntityType="Self.DANHGIASACH" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="GIOHANG" EntityType="Self.GIOHANG" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="HOADON" EntityType="Self.HOADON" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="KHACHHANG" EntityType="Self.KHACHHANG" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="LOAISACH" EntityType="Self.LOAISACH" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="MV_BAO_CAO_NAM" EntityType="Self.MV_BAO_CAO_NAM" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="MV_KPI_TONG_QUAN" EntityType="Self.MV_KPI_TONG_QUAN" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="MV_KHACH_HANG_RFM" EntityType="Self.MV_KHACH_HANG_RFM" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="NHAXUATBAN" EntityType="Self.NHAXUATBAN" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="PHIEUNHAP" EntityType="Self.PHIEUNHAP" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="SANPHAM" EntityType="Self.SANPHAM" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="TACGIA" EntityType="Self.TACGIA" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="TAIKHOAN" EntityType="Self.TAIKHOAN" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="VOUCHER" EntityType="Self.VOUCHER" Schema="NHASACH" store:Type="Tables" />
+          <EntitySet Name="V_DOANH_THU_THE_LOAI" EntityType="Self.V_DOANH_THU_THE_LOAI" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_DOANH_THU_THE_LOAI"."TENLOAI" AS "TENLOAI", 
+"V_DOANH_THU_THE_LOAI"."SODAUSACH" AS "SODAUSACH", 
+"V_DOANH_THU_THE_LOAI"."TONGTONKHO" AS "TONGTONKHO", 
+"V_DOANH_THU_THE_LOAI"."DABAN" AS "DABAN"
+FROM "NHASACH"."V_DOANH_THU_THE_LOAI" "V_DOANH_THU_THE_LOAI"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_DON_HANG_MOI" EntityType="Self.V_DON_HANG_MOI" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_DON_HANG_MOI"."MAHD" AS "MAHD", 
+"V_DON_HANG_MOI"."HOTENKH" AS "HOTENKH", 
+"V_DON_HANG_MOI"."NGAYLAPHD" AS "NGAYLAPHD", 
+"V_DON_HANG_MOI"."TONGTIEN" AS "TONGTIEN"
+FROM "NHASACH"."V_DON_HANG_MOI" "V_DON_HANG_MOI"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_GIO_HANG_BO_QUEN" EntityType="Self.V_GIO_HANG_BO_QUEN" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_GIO_HANG_BO_QUEN"."MAKH" AS "MAKH", 
+"V_GIO_HANG_BO_QUEN"."HOTEN" AS "HOTEN", 
+"V_GIO_HANG_BO_QUEN"."DIENTHOAI" AS "DIENTHOAI", 
+"V_GIO_HANG_BO_QUEN"."EMAIL" AS "EMAIL", 
+"V_GIO_HANG_BO_QUEN"."TUASACH" AS "TUASACH", 
+"V_GIO_HANG_BO_QUEN"."SOLUONG" AS "SOLUONG", 
+"V_GIO_HANG_BO_QUEN"."THOIGIANBOVAOGIO" AS "THOIGIANBOVAOGIO", 
+"V_GIO_HANG_BO_QUEN"."SOGIODATROIQUA" AS "SOGIODATROIQUA"
+FROM "NHASACH"."V_GIO_HANG_BO_QUEN" "V_GIO_HANG_BO_QUEN"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_KHACH_HANG_VIP" EntityType="Self.V_KHACH_HANG_VIP" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_KHACH_HANG_VIP"."MAKH" AS "MAKH", 
+"V_KHACH_HANG_VIP"."HOTENKH" AS "HOTENKH", 
+"V_KHACH_HANG_VIP"."DIENTHOAI" AS "DIENTHOAI", 
+"V_KHACH_HANG_VIP"."SODONDAMUA" AS "SODONDAMUA", 
+"V_KHACH_HANG_VIP"."TONGTIENDACHI" AS "TONGTIENDACHI"
+FROM "NHASACH"."V_KHACH_HANG_VIP" "V_KHACH_HANG_VIP"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_SACH_BAN_CHAY" EntityType="Self.V_SACH_BAN_CHAY" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_SACH_BAN_CHAY"."MASACH" AS "MASACH", 
+"V_SACH_BAN_CHAY"."TUASACH" AS "TUASACH", 
+"V_SACH_BAN_CHAY"."TACGIA" AS "TACGIA", 
+"V_SACH_BAN_CHAY"."TONGSOLUONGBAN" AS "TONGSOLUONGBAN"
+FROM "NHASACH"."V_SACH_BAN_CHAY" "V_SACH_BAN_CHAY"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_SACH_BI_BOM_NHIEU" EntityType="Self.V_SACH_BI_BOM_NHIEU" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_SACH_BI_BOM_NHIEU"."MASACH" AS "MASACH", 
+"V_SACH_BI_BOM_NHIEU"."TUASACH" AS "TUASACH", 
+"V_SACH_BI_BOM_NHIEU"."SOLANDUAVAODON" AS "SOLANDUAVAODON", 
+"V_SACH_BI_BOM_NHIEU"."SOLANBIHUY" AS "SOLANBIHUY", 
+"V_SACH_BI_BOM_NHIEU"."TILEHUYPHANTRAM" AS "TILEHUYPHANTRAM"
+FROM "NHASACH"."V_SACH_BI_BOM_NHIEU" "V_SACH_BI_BOM_NHIEU"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_SACH_SAP_HET" EntityType="Self.V_SACH_SAP_HET" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_SACH_SAP_HET"."MASACH" AS "MASACH", 
+"V_SACH_SAP_HET"."TUASACH" AS "TUASACH", 
+"V_SACH_SAP_HET"."TONKHO" AS "TONKHO", 
+"V_SACH_SAP_HET"."DONGIA" AS "DONGIA", 
+"V_SACH_SAP_HET"."NHAXUATBAN" AS "NHAXUATBAN"
+FROM "NHASACH"."V_SACH_SAP_HET" "V_SACH_SAP_HET"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_SACH_TON_KHO_CHET" EntityType="Self.V_SACH_TON_KHO_CHET" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_SACH_TON_KHO_CHET"."MASACH" AS "MASACH", 
+"V_SACH_TON_KHO_CHET"."TUASACH" AS "TUASACH", 
+"V_SACH_TON_KHO_CHET"."TONKHOHIENTAI" AS "TONKHOHIENTAI", 
+"V_SACH_TON_KHO_CHET"."DONGIA" AS "DONGIA", 
+"V_SACH_TON_KHO_CHET"."TONGVONTONDONG" AS "TONGVONTONDONG", 
+"V_SACH_TON_KHO_CHET"."NGAYBANCUOICUNG" AS "NGAYBANCUOICUNG"
+FROM "NHASACH"."V_SACH_TON_KHO_CHET" "V_SACH_TON_KHO_CHET"</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_TOP_TAC_GIA_DOANH_THU" EntityType="Self.V_TOP_TAC_GIA_DOANH_THU" store:Type="Views" store:Schema="NHASACH">
+            <DefiningQuery>SELECT 
+"V_TOP_TAC_GIA_DOANH_THU"."MATACGIA" AS "MATACGIA", 
+"V_TOP_TAC_GIA_DOANH_THU"."TENTACGIA" AS "TENTACGIA", 
+"V_TOP_TAC_GIA_DOANH_THU"."SODAUSACHDANGBAN" AS "SODAUSACHDANGBAN", 
+"V_TOP_TAC_GIA_DOANH_THU"."TONGSACHDABAN" AS "TONGSACHDABAN", 
+"V_TOP_TAC_GIA_DOANH_THU"."TONGDOANHTHUMANGLAI" AS "TONGDOANHTHUMANGLAI"
+FROM "NHASACH"."V_TOP_TAC_GIA_DOANH_THU" "V_TOP_TAC_GIA_DOANH_THU"</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_ADMIN_TAIKHOAN" Association="Self.FK_ADMIN_TAIKHOAN">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+            <End Role="ADMIN" EntitySet="ADMIN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DG_KH" Association="Self.FK_DG_KH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="DANHGIASACH" EntitySet="DANHGIASACH" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DG_SP" Association="Self.FK_DG_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="DANHGIASACH" EntitySet="DANHGIASACH" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_HD" Association="Self.FK_GH_HD">
+            <End Role="HOADON" EntitySet="HOADON" />
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_KH" Association="Self.FK_GH_KH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_SP" Association="Self.FK_GH_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KH_TAIKHOAN" Association="Self.FK_KH_TAIKHOAN">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_LOAI" Association="Self.FK_SP_LOAI">
+            <End Role="LOAISACH" EntitySet="LOAISACH" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_NXB" Association="Self.FK_SP_NXB">
+            <End Role="NHAXUATBAN" EntitySet="NHAXUATBAN" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TG" Association="Self.FK_SP_TG">
+            <End Role="TACGIA" EntitySet="TACGIA" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="SYS_C008397" Association="Self.SYS_C008397">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="PHIEUNHAP" EntitySet="PHIEUNHAP" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NhaSachModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="MaAD" />
+          </Key>
+          <Property Name="MaAD" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HoAD" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="TenAD" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="UsernameAD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GioiTinh" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AnhDaiDien" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DienThoai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NgaySinh" Type="DateTime" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK_ADMIN_TAIKHOAN" FromRole="ADMIN" ToRole="TAIKHOAN" />
+        </EntityType>
+        <EntityType Name="DanhGiaSach">
+          <Key>
+            <PropertyRef Name="MaSach" />
+            <PropertyRef Name="MaKH" />
+          </Key>
+          <Property Name="MaSach" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="MaKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="NoiDungDanhGia" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ThoiGianDang" Type="DateTime" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK_DG_KH" FromRole="DANHGIASACH" ToRole="KHACHHANG" />
+          <Property Name="DIEMSAO" Type="Int16" />
+          <NavigationProperty Name="SanPham" Relationship="NhaSachModel.FK_DG_SP" FromRole="DanhGiaSach" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="GioHang">
+          <Key>
+            <PropertyRef Name="MaGH" />
+          </Key>
+          <Property Name="MaGH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaKH" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="MaSach" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="SoLuong" Type="Decimal" />
+          <Property Name="Thoigian" Type="DateTime" />
+          <Property Name="ThanhTien" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MaDH" Type="Decimal" Precision="38" Scale="0" />
+          <NavigationProperty Name="HoaDon" Relationship="Self.FK_GH_HD" FromRole="GIOHANG" ToRole="HOADON" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK_GH_KH" FromRole="GIOHANG" ToRole="KHACHHANG" />
+          <NavigationProperty Name="SanPham" Relationship="NhaSachModel.FK_GH_SP" FromRole="GioHang" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="HoaDon">
+          <Key>
+            <PropertyRef Name="MaHD" />
+          </Key>
+          <Property Name="MaHD" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="None" />
+          <Property Name="MaKH" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="NgayLapHD" Type="DateTime" />
+          <Property Name="TongTien" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TenKhach" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SDTDatHang" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="EmailXacNhan" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DiaChiNhanHang" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="GiamGia" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TongThanhToan" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgayNhanHang" Type="DateTime" />
+          <NavigationProperty Name="GioHangs" Relationship="Self.FK_GH_HD" FromRole="HOADON" ToRole="GIOHANG" />
+        </EntityType>
+        <EntityType Name="KhachHang">
+          <Key>
+            <PropertyRef Name="MaKH" />
+          </Key>
+          <Property Name="MaKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HoKH" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TenKH" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="UsernameKH" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GioiTinh" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AnhDaiDien" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DienThoai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NgaySinh" Type="DateTime" />
+          <Property Name="GiamGia" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="SoLanHuyDon" Type="Decimal" Precision="38" Scale="0" />
+          <NavigationProperty Name="DanhGiaSaches" Relationship="Self.FK_DG_KH" FromRole="KHACHHANG" ToRole="DANHGIASACH" />
+          <NavigationProperty Name="GioHangs" Relationship="Self.FK_GH_KH" FromRole="KHACHHANG" ToRole="GIOHANG" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK_KH_TAIKHOAN" FromRole="KHACHHANG" ToRole="TAIKHOAN" />
+          <Property Name="DIEMTICHLUY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="HANGTHANHVIEN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LoaiSach">
+          <Key>
+            <PropertyRef Name="MaLoai" />
+          </Key>
+          <Property Name="MaLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GhiChu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SanPhams" Relationship="NhaSachModel.FK_SP_LOAI" FromRole="LoaiSach" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="NhaXuatBan">
+          <Key>
+            <PropertyRef Name="MaNXB" />
+          </Key>
+          <Property Name="MaNXB" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenNXB" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SDT" Type="String" MaxLength="11" FixedLength="true" Unicode="false" />
+          <Property Name="Fax" Type="String" MaxLength="11" FixedLength="true" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Website" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SanPhams" Relationship="NhaSachModel.FK_SP_NXB" FromRole="NhaXuatBan" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="TacGia">
+          <Key>
+            <PropertyRef Name="MaTacGia" />
+          </Key>
+          <Property Name="MaTacGia" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTacGia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" />
+          <Property Name="QuocTich" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SanPhams" Relationship="NhaSachModel.FK_SP_TG" FromRole="TacGia" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="Username" />
+          </Key>
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Role" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Latest_Login" Type="DateTime" />
+          <Property Name="block" Type="Boolean" />
+          <NavigationProperty Name="Admins" Relationship="Self.FK_ADMIN_TAIKHOAN" FromRole="TAIKHOAN" ToRole="ADMIN" />
+          <NavigationProperty Name="KhachHangs" Relationship="Self.FK_KH_TAIKHOAN" FromRole="TAIKHOAN" ToRole="KHACHHANG" />
+        </EntityType>
+        <Association Name="FK_ADMIN_TAIKHOAN">
+          <End Role="TAIKHOAN" Type="NhaSachModel.TaiKhoan" Multiplicity="0..1" />
+          <End Role="ADMIN" Type="NhaSachModel.Admin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="Username" />
+            </Principal>
+            <Dependent Role="ADMIN">
+              <PropertyRef Name="UsernameAD" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DG_KH">
+          <End Role="KHACHHANG" Type="NhaSachModel.KhachHang" Multiplicity="1" />
+          <End Role="DANHGIASACH" Type="NhaSachModel.DanhGiaSach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MaKH" />
+            </Principal>
+            <Dependent Role="DANHGIASACH">
+              <PropertyRef Name="MaKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_HD">
+          <End Role="HOADON" Type="NhaSachModel.HoaDon" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="NhaSachModel.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HOADON">
+              <PropertyRef Name="MaHD" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MaDH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_KH">
+          <End Role="KHACHHANG" Type="NhaSachModel.KhachHang" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="NhaSachModel.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MaKH" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MaKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KH_TAIKHOAN">
+          <End Role="TAIKHOAN" Type="NhaSachModel.TaiKhoan" Multiplicity="0..1" />
+          <End Role="KHACHHANG" Type="NhaSachModel.KhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="Username" />
+            </Principal>
+            <Dependent Role="KHACHHANG">
+              <PropertyRef Name="UsernameKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NhaSachEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Admins" EntityType="NhaSachModel.Admin" />
+          <EntitySet Name="DanhGiaSaches" EntityType="NhaSachModel.DanhGiaSach" />
+          <EntitySet Name="GioHangs" EntityType="NhaSachModel.GioHang" />
+          <EntitySet Name="HoaDons" EntityType="NhaSachModel.HoaDon" />
+          <EntitySet Name="KhachHangs" EntityType="NhaSachModel.KhachHang" />
+          <EntitySet Name="LoaiSaches" EntityType="NhaSachModel.LoaiSach" />
+          <EntitySet Name="NhaXuatBans" EntityType="NhaSachModel.NhaXuatBan" />
+          <EntitySet Name="TacGias" EntityType="NhaSachModel.TacGia" />
+          <EntitySet Name="TaiKhoans" EntityType="NhaSachModel.TaiKhoan" />
+          <AssociationSet Name="FK_ADMIN_TAIKHOAN" Association="Self.FK_ADMIN_TAIKHOAN">
+            <End Role="TAIKHOAN" EntitySet="TaiKhoans" />
+            <End Role="ADMIN" EntitySet="Admins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DG_KH" Association="Self.FK_DG_KH">
+            <End Role="KHACHHANG" EntitySet="KhachHangs" />
+            <End Role="DANHGIASACH" EntitySet="DanhGiaSaches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_HD" Association="Self.FK_GH_HD">
+            <End Role="HOADON" EntitySet="HoaDons" />
+            <End Role="GIOHANG" EntitySet="GioHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_KH" Association="Self.FK_GH_KH">
+            <End Role="KHACHHANG" EntitySet="KhachHangs" />
+            <End Role="GIOHANG" EntitySet="GioHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KH_TAIKHOAN" Association="Self.FK_KH_TAIKHOAN">
+            <End Role="TAIKHOAN" EntitySet="TaiKhoans" />
+            <End Role="KHACHHANG" EntitySet="KhachHangs" />
+          </AssociationSet>
+          <EntitySet Name="PhieuNhaps" EntityType="NhaSachModel.PhieuNhap" />
+          <EntitySet Name="V_SACH_BAN_CHAY" EntityType="NhaSachModel.V_SACH_BAN_CHAY" />
+          <EntitySet Name="V_SACH_SAP_HET" EntityType="NhaSachModel.V_SACH_SAP_HET" />
+          <EntitySet Name="V_DOANH_THU_THE_LOAI" EntityType="NhaSachModel.V_DOANH_THU_THE_LOAI" />
+          <EntitySet Name="V_DON_HANG_MOI" EntityType="NhaSachModel.V_DON_HANG_MOI" />
+          <EntitySet Name="V_KHACH_HANG_VIP" EntityType="NhaSachModel.V_KHACH_HANG_VIP" />
+          <EntitySet Name="MV_BAO_CAO_NAM" EntityType="NhaSachModel.MV_BAO_CAO_NAM" />
+          <EntitySet Name="VOUCHER" EntityType="NhaSachModel.VOUCHER" />
+          <EntitySet Name="V_GIO_HANG_BO_QUEN" EntityType="NhaSachModel.V_GIO_HANG_BO_QUEN" />
+          <FunctionImport Name="SP_AP_DUNG_VOUCHER">
+            <Parameter Name="P_MAHD" Mode="In" Type="Decimal" />
+            <Parameter Name="P_MAVOUCHER" Mode="In" Type="String" />
+            <Parameter Name="P_MESSAGE" Mode="Out" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_GOI_Y_MUA_KEM">
+          <Parameter Name="P_MASACH" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <EntitySet Name="SanPhams" EntityType="NhaSachModel.SanPham" />
+          <AssociationSet Name="FK_DG_SP" Association="NhaSachModel.FK_DG_SP">
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+            <End Role="DanhGiaSach" EntitySet="DanhGiaSaches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GH_SP" Association="NhaSachModel.FK_GH_SP">
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+            <End Role="GioHang" EntitySet="GioHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_LOAI" Association="NhaSachModel.FK_SP_LOAI">
+            <End Role="LoaiSach" EntitySet="LoaiSaches" />
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_NXB" Association="NhaSachModel.FK_SP_NXB">
+            <End Role="NhaXuatBan" EntitySet="NhaXuatBans" />
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="SYS_C008397" Association="NhaSachModel.SYS_C008397">
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+            <End Role="PhieuNhap" EntitySet="PhieuNhaps" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TG" Association="NhaSachModel.FK_SP_TG">
+            <End Role="TacGia" EntitySet="TacGias" />
+            <End Role="SANPHAM" EntitySet="SanPhams" />
+          </AssociationSet>
+          <FunctionImport Name="SP_GOI_Y_CA_NHAN_HOA" EntitySet="SanPhams" ReturnType="Collection(NhaSachModel.SanPham)">
+          <Parameter Name="P_MAKH" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <EntitySet Name="MV_KPI_TONG_QUAN" EntityType="NhaSachModel.MV_KPI_TONG_QUAN" />
+          <EntitySet Name="V_SACH_BI_BOM_NHIEU" EntityType="NhaSachModel.V_SACH_BI_BOM_NHIEU" />
+          <EntitySet Name="V_SACH_TON_KHO_CHET" EntityType="NhaSachModel.V_SACH_TON_KHO_CHET" />
+          <EntitySet Name="V_TOP_TAC_GIA_DOANH_THU" EntityType="NhaSachModel.V_TOP_TAC_GIA_DOANH_THU" />
+          <EntitySet Name="MV_KHACH_HANG_RFM" EntityType="NhaSachModel.MV_KHACH_HANG_RFM" />
+        </EntityContainer>
+        <EntityType Name="PhieuNhap">
+          <Key>
+            <PropertyRef Name="MaPN" />
+          </Key>
+          <Property Name="MaPN" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaSach" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="NgayNhap" Type="DateTime" />
+          <Property Name="SoLuong" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="DonGia" Type="Decimal" Precision="38" Scale="0" />
+          <NavigationProperty Name="SanPhams" Relationship="NhaSachModel.SYS_C008397" FromRole="PhieuNhap" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="V_SACH_BAN_CHAY">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TUASACH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TACGIA" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGSOLUONGBAN" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_SACH_SAP_HET">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TUASACH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TONKHO" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DONGIA" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="NHAXUATBAN" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_DOANH_THU_THE_LOAI">
+          <Key>
+            <PropertyRef Name="TENLOAI" />
+          </Key>
+          <Property Name="TENLOAI" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SODAUSACH" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGTONKHO" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DABAN" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_DON_HANG_MOI">
+          <Key>
+            <PropertyRef Name="MAHD" />
+          </Key>
+          <Property Name="MAHD" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HOTENKH" Type="String" MaxLength="51" FixedLength="false" Unicode="true" />
+          <Property Name="NGAYLAPHD" Type="DateTime" />
+          <Property Name="TONGTIEN" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="V_KHACH_HANG_VIP">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HOTENKH" Type="String" MaxLength="51" FixedLength="false" Unicode="true" />
+          <Property Name="DIENTHOAI" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SODONDAMUA" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGTIENDACHI" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="MV_BAO_CAO_NAM">
+          <Key>
+            <PropertyRef Name="NAM" />
+          </Key>
+          <Property Name="NAM" Type="Int32" Nullable="false" />
+          <Property Name="TONGSODONHANG" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHU" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="VOUCHER">
+          <Key>
+            <PropertyRef Name="MAVOUCHER" />
+          </Key>
+          <Property Name="MAVOUCHER" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PHANTRAMGIAM" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="GIAMTOIDA" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DONTOITHIEU" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="HANSUDUNG" Type="DateTime" />
+          <Property Name="SOLUONGCONLAI" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_GIO_HANG_BO_QUEN">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HOTEN" Type="String" MaxLength="51" FixedLength="false" Unicode="true" />
+          <Property Name="DIENTHOAI" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EMAIL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TUASACH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SOLUONG" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="THOIGIANBOVAOGIO" Type="DateTime" />
+          <Property Name="SOGIODATROIQUA" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="SanPham">
+          <Key>
+            <PropertyRef Name="MaSach" />
+          </Key>
+          <Property Name="MaSach" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TuaSach" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TacGia" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="NhaXuatBan" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="NgayXuatBan" Type="DateTime" />
+          <Property Name="TheLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SoLuong" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DonGia" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AnhMinhHoa" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="TONGDIEMSAO" Type="Int32" />
+          <Property Name="SOLUOTDANHGIA" Type="Int32" />
+          <Property Name="DIEMTRUNGBINH" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="TRANGTHAIKHO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DanhGiaSaches" Relationship="NhaSachModel.FK_DG_SP" FromRole="SANPHAM" ToRole="DanhGiaSach" />
+          <NavigationProperty Name="GioHangs" Relationship="NhaSachModel.FK_GH_SP" FromRole="SANPHAM" ToRole="GioHang" />
+          <NavigationProperty Name="LoaiSach" Relationship="NhaSachModel.FK_SP_LOAI" FromRole="SANPHAM" ToRole="LoaiSach" />
+          <NavigationProperty Name="NhaXuatBan1" Relationship="NhaSachModel.FK_SP_NXB" FromRole="SANPHAM" ToRole="NhaXuatBan" />
+          <NavigationProperty Name="PhieuNhaps" Relationship="NhaSachModel.SYS_C008397" FromRole="SANPHAM" ToRole="PhieuNhap" />
+          <NavigationProperty Name="TacGia1" Relationship="NhaSachModel.FK_SP_TG" FromRole="SANPHAM" ToRole="TacGia" />
+        </EntityType>
+        <Association Name="FK_DG_SP">
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="1" />
+          <End Type="NhaSachModel.DanhGiaSach" Role="DanhGiaSach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MaSach" />
+            </Principal>
+            <Dependent Role="DanhGiaSach">
+              <PropertyRef Name="MaSach" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GH_SP">
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="0..1" />
+          <End Type="NhaSachModel.GioHang" Role="GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MaSach" />
+            </Principal>
+            <Dependent Role="GioHang">
+              <PropertyRef Name="MaSach" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_LOAI">
+          <End Type="NhaSachModel.LoaiSach" Role="LoaiSach" Multiplicity="0..1" />
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiSach">
+              <PropertyRef Name="MaLoai" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="TheLoai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_NXB">
+          <End Type="NhaSachModel.NhaXuatBan" Role="NhaXuatBan" Multiplicity="0..1" />
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NhaXuatBan">
+              <PropertyRef Name="MaNXB" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="NhaXuatBan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SYS_C008397">
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="1" />
+          <End Type="NhaSachModel.PhieuNhap" Role="PhieuNhap" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MaSach" />
+            </Principal>
+            <Dependent Role="PhieuNhap">
+              <PropertyRef Name="MaSach" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TG">
+          <End Type="NhaSachModel.TacGia" Role="TacGia" Multiplicity="0..1" />
+          <End Type="NhaSachModel.SanPham" Role="SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TacGia">
+              <PropertyRef Name="MaTacGia" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="TacGia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MV_KPI_TONG_QUAN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="TONGKHACHHANG" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGDAUSACHCONBAN" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DONHANGCHOXULY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DOANHTHUHOMNAY" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_SACH_BI_BOM_NHIEU">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TUASACH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SOLANDUAVAODON" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="SOLANBIHUY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TILEHUYPHANTRAM" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="V_SACH_TON_KHO_CHET">
+          <Key>
+            <PropertyRef Name="MASACH" />
+          </Key>
+          <Property Name="MASACH" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TUASACH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TONKHOHIENTAI" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="DONGIA" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TONGVONTONDONG" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="NGAYBANCUOICUNG" Type="DateTime" />
+        </EntityType>
+        <EntityType Name="V_TOP_TAC_GIA_DOANH_THU">
+          <Key>
+            <PropertyRef Name="MATACGIA" />
+          </Key>
+          <Property Name="MATACGIA" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TENTACGIA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SODAUSACHDANGBAN" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGSACHDABAN" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGDOANHTHUMANGLAI" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+        <EntityType Name="MV_KHACH_HANG_RFM">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="HOTEN" Type="String" MaxLength="51" FixedLength="false" Unicode="true" />
+          <Property Name="SONGAYCHUAMUA" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGSODON" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="TONGCHITIEU" Type="Decimal" Precision="38" Scale="0" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NhaSachModelStoreContainer" CdmEntityContainer="NhaSachEntities">
+          <EntitySetMapping Name="Admins">
+            <EntityTypeMapping TypeName="NhaSachModel.Admin">
+              <MappingFragment StoreEntitySet="ADMIN">
+                <ScalarProperty Name="MaAD" ColumnName="MAAD" />
+                <ScalarProperty Name="HoAD" ColumnName="HOAD" />
+                <ScalarProperty Name="TenAD" ColumnName="TENAD" />
+                <ScalarProperty Name="UsernameAD" ColumnName="USERNAMEAD" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GIOITINH" />
+                <ScalarProperty Name="DiaChi" ColumnName="DIACHI" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="ANHDAIDIEN" />
+                <ScalarProperty Name="DienThoai" ColumnName="DIENTHOAI" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NGAYSINH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DanhGiaSaches">
+            <EntityTypeMapping TypeName="NhaSachModel.DanhGiaSach">
+              <MappingFragment StoreEntitySet="DANHGIASACH">
+                <ScalarProperty Name="DIEMSAO" ColumnName="DIEMSAO" />
+                <ScalarProperty Name="MaSach" ColumnName="MASACH" />
+                <ScalarProperty Name="MaKH" ColumnName="MAKH" />
+                <ScalarProperty Name="NoiDungDanhGia" ColumnName="NOIDUNGDANHGIA" />
+                <ScalarProperty Name="ThoiGianDang" ColumnName="THOIGIANDANG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GioHangs">
+            <EntityTypeMapping TypeName="NhaSachModel.GioHang">
+              <MappingFragment StoreEntitySet="GIOHANG">
+                <ScalarProperty Name="MaGH" ColumnName="MAGH" />
+                <ScalarProperty Name="MaKH" ColumnName="MAKH" />
+                <ScalarProperty Name="MaSach" ColumnName="MASACH" />
+                <ScalarProperty Name="SoLuong" ColumnName="SOLUONG" />
+                <ScalarProperty Name="Thoigian" ColumnName="THOIGIAN" />
+                <ScalarProperty Name="ThanhTien" ColumnName="THANHTIEN" />
+                <ScalarProperty Name="MaDH" ColumnName="MADH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HoaDons">
+            <EntityTypeMapping TypeName="NhaSachModel.HoaDon">
+              <MappingFragment StoreEntitySet="HOADON">
+                <ScalarProperty Name="MaHD" ColumnName="MAHD" />
+                <ScalarProperty Name="MaKH" ColumnName="MAKH" />
+                <ScalarProperty Name="NgayLapHD" ColumnName="NGAYLAPHD" />
+                <ScalarProperty Name="TongTien" ColumnName="TONGTIEN" />
+                <ScalarProperty Name="TenKhach" ColumnName="TENKHACH" />
+                <ScalarProperty Name="SDTDatHang" ColumnName="SDTDATHANG" />
+                <ScalarProperty Name="EmailXacNhan" ColumnName="EMAILXACNHAN" />
+                <ScalarProperty Name="DiaChiNhanHang" ColumnName="DIACHINHANHANG" />
+                <ScalarProperty Name="GiamGia" ColumnName="GIAMGIA" />
+                <ScalarProperty Name="TongThanhToan" ColumnName="TONGTHANHTOAN" />
+                <ScalarProperty Name="TrangThai" ColumnName="TRANGTHAI" />
+                <ScalarProperty Name="NgayNhanHang" ColumnName="NGAYNHANHANG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KhachHangs">
+            <EntityTypeMapping TypeName="NhaSachModel.KhachHang">
+              <MappingFragment StoreEntitySet="KHACHHANG">
+                <ScalarProperty Name="HANGTHANHVIEN" ColumnName="HANGTHANHVIEN" />
+                <ScalarProperty Name="DIEMTICHLUY" ColumnName="DIEMTICHLUY" />
+                <ScalarProperty Name="MaKH" ColumnName="MAKH" />
+                <ScalarProperty Name="HoKH" ColumnName="HOKH" />
+                <ScalarProperty Name="TenKH" ColumnName="TENKH" />
+                <ScalarProperty Name="UsernameKH" ColumnName="USERNAMEKH" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GIOITINH" />
+                <ScalarProperty Name="DiaChi" ColumnName="DIACHI" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="ANHDAIDIEN" />
+                <ScalarProperty Name="DienThoai" ColumnName="DIENTHOAI" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NGAYSINH" />
+                <ScalarProperty Name="GiamGia" ColumnName="GIAMGIA" />
+                <ScalarProperty Name="SoLanHuyDon" ColumnName="SOLANHUYDON" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoaiSaches">
+            <EntityTypeMapping TypeName="NhaSachModel.LoaiSach">
+              <MappingFragment StoreEntitySet="LOAISACH">
+                <ScalarProperty Name="MaLoai" ColumnName="MALOAI" />
+                <ScalarProperty Name="TenLoai" ColumnName="TENLOAI" />
+                <ScalarProperty Name="GhiChu" ColumnName="GHICHU" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NhaXuatBans">
+            <EntityTypeMapping TypeName="NhaSachModel.NhaXuatBan">
+              <MappingFragment StoreEntitySet="NHAXUATBAN">
+                <ScalarProperty Name="MaNXB" ColumnName="MANXB" />
+                <ScalarProperty Name="TenNXB" ColumnName="TENNXB" />
+                <ScalarProperty Name="DiaChi" ColumnName="DIACHI" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="Fax" ColumnName="FAX" />
+                <ScalarProperty Name="Email" ColumnName="EMAIL" />
+                <ScalarProperty Name="Website" ColumnName="WEBSITE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TacGias">
+            <EntityTypeMapping TypeName="NhaSachModel.TacGia">
+              <MappingFragment StoreEntitySet="TACGIA">
+                <ScalarProperty Name="MaTacGia" ColumnName="MATACGIA" />
+                <ScalarProperty Name="TenTacGia" ColumnName="TENTACGIA" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NGAYSINH" />
+                <ScalarProperty Name="QuocTich" ColumnName="QUOCTICH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiKhoans">
+            <EntityTypeMapping TypeName="NhaSachModel.TaiKhoan">
+              <MappingFragment StoreEntitySet="TAIKHOAN">
+                <ScalarProperty Name="Username" ColumnName="USERNAME" />
+                <ScalarProperty Name="Password" ColumnName="PASSWORD" />
+                <ScalarProperty Name="Role" ColumnName="ROLE" />
+                <ScalarProperty Name="Email" ColumnName="EMAIL" />
+                <ScalarProperty Name="Latest_Login" ColumnName="LATEST_LOGIN" />
+                <ScalarProperty Name="block" ColumnName="BLOCK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PhieuNhaps">
+            <EntityTypeMapping TypeName="NhaSachModel.PhieuNhap">
+              <MappingFragment StoreEntitySet="PHIEUNHAP">
+                <ScalarProperty Name="DonGia" ColumnName="DONGIA" />
+                <ScalarProperty Name="SoLuong" ColumnName="SOLUONG" />
+                <ScalarProperty Name="NgayNhap" ColumnName="NGAYNHAP" />
+                <ScalarProperty Name="MaSach" ColumnName="MASACH" />
+                <ScalarProperty Name="MaPN" ColumnName="MAPN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_SACH_BAN_CHAY">
+            <EntityTypeMapping TypeName="NhaSachModel.V_SACH_BAN_CHAY">
+              <MappingFragment StoreEntitySet="V_SACH_BAN_CHAY">
+                <ScalarProperty Name="TONGSOLUONGBAN" ColumnName="TONGSOLUONGBAN" />
+                <ScalarProperty Name="TACGIA" ColumnName="TACGIA" />
+                <ScalarProperty Name="TUASACH" ColumnName="TUASACH" />
+                <ScalarProperty Name="MASACH" ColumnName="MASACH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_SACH_SAP_HET">
+            <EntityTypeMapping TypeName="NhaSachModel.V_SACH_SAP_HET">
+              <MappingFragment StoreEntitySet="V_SACH_SAP_HET">
+                <ScalarProperty Name="NHAXUATBAN" ColumnName="NHAXUATBAN" />
+                <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+                <ScalarProperty Name="TONKHO" ColumnName="TONKHO" />
+                <ScalarProperty Name="TUASACH" ColumnName="TUASACH" />
+                <ScalarProperty Name="MASACH" ColumnName="MASACH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_DOANH_THU_THE_LOAI">
+            <EntityTypeMapping TypeName="NhaSachModel.V_DOANH_THU_THE_LOAI">
+              <MappingFragment StoreEntitySet="V_DOANH_THU_THE_LOAI">
+                <ScalarProperty Name="DABAN" ColumnName="DABAN" />
+                <ScalarProperty Name="TONGTONKHO" ColumnName="TONGTONKHO" />
+                <ScalarProperty Name="SODAUSACH" ColumnName="SODAUSACH" />
+                <ScalarProperty Name="TENLOAI" ColumnName="TENLOAI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_DON_HANG_MOI">
+            <EntityTypeMapping TypeName="NhaSachModel.V_DON_HANG_MOI">
+              <MappingFragment StoreEntitySet="V_DON_HANG_MOI">
+                <ScalarProperty Name="TONGTIEN" ColumnName="TONGTIEN" />
+                <ScalarProperty Name="NGAYLAPHD" ColumnName="NGAYLAPHD" />
+                <ScalarProperty Name="HOTENKH" ColumnName="HOTENKH" />
+                <ScalarProperty Name="MAHD" ColumnName="MAHD" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_KHACH_HANG_VIP">
+            <EntityTypeMapping TypeName="NhaSachModel.V_KHACH_HANG_VIP">
+              <MappingFragment StoreEntitySet="V_KHACH_HANG_VIP">
+                <ScalarProperty Name="TONGTIENDACHI" ColumnName="TONGTIENDACHI" />
+                <ScalarProperty Name="SODONDAMUA" ColumnName="SODONDAMUA" />
+                <ScalarProperty Name="DIENTHOAI" ColumnName="DIENTHOAI" />
+                <ScalarProperty Name="HOTENKH" ColumnName="HOTENKH" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MV_BAO_CAO_NAM">
+            <EntityTypeMapping TypeName="NhaSachModel.MV_BAO_CAO_NAM">
+              <MappingFragment StoreEntitySet="MV_BAO_CAO_NAM">
+                <ScalarProperty Name="TONGDOANHTHU" ColumnName="TONGDOANHTHU" />
+                <ScalarProperty Name="TONGSODONHANG" ColumnName="TONGSODONHANG" />
+                <ScalarProperty Name="NAM" ColumnName="NAM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VOUCHER">
+            <EntityTypeMapping TypeName="NhaSachModel.VOUCHER">
+              <MappingFragment StoreEntitySet="VOUCHER">
+                <ScalarProperty Name="SOLUONGCONLAI" ColumnName="SOLUONGCONLAI" />
+                <ScalarProperty Name="HANSUDUNG" ColumnName="HANSUDUNG" />
+                <ScalarProperty Name="DONTOITHIEU" ColumnName="DONTOITHIEU" />
+                <ScalarProperty Name="GIAMTOIDA" ColumnName="GIAMTOIDA" />
+                <ScalarProperty Name="PHANTRAMGIAM" ColumnName="PHANTRAMGIAM" />
+                <ScalarProperty Name="MAVOUCHER" ColumnName="MAVOUCHER" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_GIO_HANG_BO_QUEN">
+            <EntityTypeMapping TypeName="NhaSachModel.V_GIO_HANG_BO_QUEN">
+              <MappingFragment StoreEntitySet="V_GIO_HANG_BO_QUEN">
+                <ScalarProperty Name="SOGIODATROIQUA" ColumnName="SOGIODATROIQUA" />
+                <ScalarProperty Name="THOIGIANBOVAOGIO" ColumnName="THOIGIANBOVAOGIO" />
+                <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+                <ScalarProperty Name="TUASACH" ColumnName="TUASACH" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="DIENTHOAI" ColumnName="DIENTHOAI" />
+                <ScalarProperty Name="HOTEN" ColumnName="HOTEN" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_AP_DUNG_VOUCHER" FunctionName="NhaSachModel.Store.SP_AP_DUNG_VOUCHER" />
+          <FunctionImportMapping FunctionImportName="SP_GOI_Y_MUA_KEM" FunctionName="NhaSachModel.Store.SP_GOI_Y_MUA_KEM" />
+          <EntitySetMapping Name="SanPhams">
+            <EntityTypeMapping TypeName="NhaSachModel.SanPham">
+              <MappingFragment StoreEntitySet="SANPHAM">
+                <ScalarProperty Name="TRANGTHAIKHO" ColumnName="TRANGTHAIKHO" />
+                <ScalarProperty Name="DIEMTRUNGBINH" ColumnName="DIEMTRUNGBINH" />
+                <ScalarProperty Name="SOLUOTDANHGIA" ColumnName="SOLUOTDANHGIA" />
+                <ScalarProperty Name="TONGDIEMSAO" ColumnName="TONGDIEMSAO" />
+                <ScalarProperty Name="AnhMinhHoa" ColumnName="ANHMINHHOA" />
+                <ScalarProperty Name="DonGia" ColumnName="DONGIA" />
+                <ScalarProperty Name="SoLuong" ColumnName="SOLUONG" />
+                <ScalarProperty Name="TheLoai" ColumnName="THELOAI" />
+                <ScalarProperty Name="NgayXuatBan" ColumnName="NGAYXUATBAN" />
+                <ScalarProperty Name="NhaXuatBan" ColumnName="NHAXUATBAN" />
+                <ScalarProperty Name="TacGia" ColumnName="TACGIA" />
+                <ScalarProperty Name="TuaSach" ColumnName="TUASACH" />
+                <ScalarProperty Name="MaSach" ColumnName="MASACH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_GOI_Y_CA_NHAN_HOA" FunctionName="NhaSachModel.Store.SP_GOI_Y_CA_NHAN_HOA" />
+          <EntitySetMapping Name="MV_KPI_TONG_QUAN">
+            <EntityTypeMapping TypeName="NhaSachModel.MV_KPI_TONG_QUAN">
+              <MappingFragment StoreEntitySet="MV_KPI_TONG_QUAN">
+                <ScalarProperty Name="DOANHTHUHOMNAY" ColumnName="DOANHTHUHOMNAY" />
+                <ScalarProperty Name="DONHANGCHOXULY" ColumnName="DONHANGCHOXULY" />
+                <ScalarProperty Name="TONGDAUSACHCONBAN" ColumnName="TONGDAUSACHCONBAN" />
+                <ScalarProperty Name="TONGKHACHHANG" ColumnName="TONGKHACHHANG" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_SACH_BI_BOM_NHIEU">
+            <EntityTypeMapping TypeName="NhaSachModel.V_SACH_BI_BOM_NHIEU">
+              <MappingFragment StoreEntitySet="V_SACH_BI_BOM_NHIEU">
+                <ScalarProperty Name="TILEHUYPHANTRAM" ColumnName="TILEHUYPHANTRAM" />
+                <ScalarProperty Name="SOLANBIHUY" ColumnName="SOLANBIHUY" />
+                <ScalarProperty Name="SOLANDUAVAODON" ColumnName="SOLANDUAVAODON" />
+                <ScalarProperty Name="TUASACH" ColumnName="TUASACH" />
+                <ScalarProperty Name="MASACH" ColumnName="MASACH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_SACH_TON_KHO_CHET">
+            <EntityTypeMapping TypeName="NhaSachModel.V_SACH_TON_KHO_CHET">
+              <MappingFragment StoreEntitySet="V_SACH_TON_KHO_CHET">
+                <ScalarProperty Name="NGAYBANCUOICUNG" ColumnName="NGAYBANCUOICUNG" />
+                <ScalarProperty Name="TONGVONTONDONG" ColumnName="TONGVONTONDONG" />
+                <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+                <ScalarProperty Name="TONKHOHIENTAI" ColumnName="TONKHOHIENTAI" />
+                <ScalarProperty Name="TUASACH" ColumnName="TUASACH" />
+                <ScalarProperty Name="MASACH" ColumnName="MASACH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_TOP_TAC_GIA_DOANH_THU">
+            <EntityTypeMapping TypeName="NhaSachModel.V_TOP_TAC_GIA_DOANH_THU">
+              <MappingFragment StoreEntitySet="V_TOP_TAC_GIA_DOANH_THU">
+                <ScalarProperty Name="TONGDOANHTHUMANGLAI" ColumnName="TONGDOANHTHUMANGLAI" />
+                <ScalarProperty Name="TONGSACHDABAN" ColumnName="TONGSACHDABAN" />
+                <ScalarProperty Name="SODAUSACHDANGBAN" ColumnName="SODAUSACHDANGBAN" />
+                <ScalarProperty Name="TENTACGIA" ColumnName="TENTACGIA" />
+                <ScalarProperty Name="MATACGIA" ColumnName="MATACGIA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MV_KHACH_HANG_RFM">
+            <EntityTypeMapping TypeName="NhaSachModel.MV_KHACH_HANG_RFM">
+              <MappingFragment StoreEntitySet="MV_KHACH_HANG_RFM">
+                <ScalarProperty Name="TONGCHITIEU" ColumnName="TONGCHITIEU" />
+                <ScalarProperty Name="TONGSODON" ColumnName="TONGSODON" />
+                <ScalarProperty Name="SONGAYCHUAMUA" ColumnName="SONGAYCHUAMUA" />
+                <ScalarProperty Name="HOTEN" ColumnName="HOTEN" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

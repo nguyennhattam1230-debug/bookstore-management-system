@@ -1,0 +1,70 @@
+﻿@model IEnumerable<BanSach.Models.V_GIO_HANG_BO_QUEN>
+
+@{
+    ViewBag.Title = "GioHangBoQuen";
+    Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+}
+
+<h2>GioHangBoQuen</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.HOTEN)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DIENTHOAI)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EMAIL)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TUASACH)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SOLUONG)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.THOIGIANBOVAOGIO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SOGIODATROIQUA)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.HOTEN)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DIENTHOAI)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EMAIL)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TUASACH)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SOLUONG)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.THOIGIANBOVAOGIO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SOGIODATROIQUA)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.MAKH }) |
+            @Html.ActionLink("Details", "Details", new { id=item.MAKH }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.MAKH })
+        </td>
+    </tr>
+}
+
+</table>
